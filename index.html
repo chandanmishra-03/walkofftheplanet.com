@@ -35,9 +35,9 @@ h1 em{font:italic 400 24px/28px var(--serif);color:var(--planet)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 48px}
 nav a{font:500 14px/20px var(--sans);text-decoration:none;color:var(--ink);border:1px solid var(--faint);border-radius:999px;padding:5px 12px;transition:border-color .2s,color .2s}
 nav a:hover{border-color:var(--planet);color:var(--planet)}
-.bio{font-size:14px;line-height:24px}
+.bio{font-size:14px;line-height:24px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .bio p{margin:0 0 16px}
-.bio a{text-decoration-color:var(--planet);text-underline-offset:3px}
+.bio a{font-style:italic;font-weight:500;text-decoration-color:var(--planet);text-underline-offset:4px}
 h2{font:14px/20px var(--mono);letter-spacing:normal;text-transform:uppercase;color:var(--muted);margin:56px 0 16px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--faint)}
 .labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -53,7 +53,7 @@ a.lab:hover{transform:translateY(-3px);border-color:#3a3e48}
 .posts{list-style:none;margin:0;padding:0}
 .posts li a{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--faint);text-decoration:none}
 .posts li a:hover .t{color:var(--planet)}
-.posts .t{font-size:14px;line-height:20px;transition:color .2s}.posts .dt{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.posts .t{font-size:14px;line-height:20px;font-weight:600;transition:color .2s}.posts .dt{font:12px var(--mono);color:var(--muted);white-space:nowrap}
 .more{display:inline-block;margin-top:16px;font:14px var(--mono);color:var(--muted)}
 .hello{font:500 20px/28px var(--sans)}
 .hello a{color:var(--planet);text-decoration:none;border-bottom:1px solid rgba(255,138,76,.4)}
