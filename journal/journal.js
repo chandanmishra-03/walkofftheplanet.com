@@ -11,7 +11,7 @@
   function build() {
     single = innerWidth < 760;
     book.innerHTML = ''; leaves = [];
-    var vw = innerWidth, vh = innerHeight, ph = Math.min(vh * .78, single ? (vw * .86) * 1.38 : (vw * .9 / 2) * 1.38, 640), pw = ph / 1.38;
+    var vw = innerWidth, vh = Math.max(innerHeight, screen.height * .8), ph = Math.min(vh * .78, single ? (vw * .86) * 1.38 : (vw * .9 / 2) * 1.38, 640), pw = ph / 1.38;
     book.style.setProperty('--bw', (pw * 2) + 'px'); book.style.setProperty('--bh', ph + 'px');
     stage.classList.toggle('single', single);
     var step = single ? 1 : 2;
@@ -47,6 +47,6 @@
     book.style.transform = 'translateX(' + shift.toFixed(1) + 'px)';
   }
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });
+  var t, lastW = innerWidth; addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(build, 150); });
   build();
 })();
