@@ -40,17 +40,17 @@ nav a:hover{color:var(--ink)}
 .bio a{font-style:italic;font-weight:500;text-decoration-color:var(--planet);text-underline-offset:4px}
 h2{font:14px/20px var(--mono);letter-spacing:normal;text-transform:uppercase;color:var(--muted);margin:56px 0 16px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--faint)}
-.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.lab{display:block;text-decoration:none;background:var(--card);border:1px solid var(--faint);border-radius:16px;padding:16px;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s}
-a.lab:hover{transform:translateY(-3px);border-color:#3a3e48}
-.lab .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.lab .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:600 18px var(--sans)}
-.lab .st{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.labs{display:grid;gap:10px}
+.lab{display:grid;grid-template-columns:40px 1fr auto;column-gap:16px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--faint);border-radius:16px;padding:16px;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s}
+a.lab:hover{transform:translateY(-2px);border-color:#3a3e48}
+.lab .top{display:contents}
+.lab .ic{grid-column:1;grid-row:1/3;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:600 18px var(--sans)}
+.lab .st{grid-column:3;grid-row:1/3;align-self:start;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
 .lab .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
 .lab .st.soon::before{background:var(--mint);box-shadow:0 0 8px var(--mint)}
 .lab .st.live::before{background:var(--planet);box-shadow:0 0 8px var(--planet)}
-.lab strong{display:block;font:600 14px/20px var(--sans)}
-.lab span.d{color:var(--muted);font-size:14px;line-height:20px}
+.lab strong{grid-column:2;grid-row:1;display:block;font:600 14px/20px var(--sans)}
+.lab span.d{grid-column:2;grid-row:2;color:var(--muted);font-size:14px;line-height:20px}
 .posts{list-style:none;margin:0;padding:0}
 .posts li a{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--faint);text-decoration:none}
 .posts li a:hover .t{color:var(--planet)}
@@ -68,6 +68,7 @@ footer{position:relative;max-width:544px;margin:72px auto 0;padding:24px 0 48px;
 @keyframes land{from{opacity:0;transform:scale(.98) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:480px){.lab{grid-template-columns:40px 1fr}.lab .st{grid-column:2;grid-row:3;margin-top:6px}}
 </style><style>@view-transition{navigation:auto}</style><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}]}</script></head>
 <body>
 <div class="wrap">
