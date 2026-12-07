@@ -40,18 +40,13 @@ nav a:hover{color:var(--ink)}
 .bio a{font-style:italic;font-weight:500;text-decoration-color:var(--planet);text-underline-offset:4px}
 h2{font:14px/20px var(--mono);letter-spacing:normal;text-transform:uppercase;color:var(--muted);margin:56px 0 16px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--faint)}
-.labs{display:grid;gap:20px}
-.lab{display:grid;grid-template-columns:40px 1fr auto;column-gap:16px;align-items:center;text-decoration:none;color:var(--ink)}
+.labs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lab{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:14px;line-height:20px}
+.lab .ic{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font:600 12px var(--sans)}
+.lab strong{font-weight:600;transition:color .2s}
+.lab .sep{color:var(--muted);font-size:12px}
+.lab .d{color:var(--muted)}
 a.lab:hover strong{color:var(--planet)}
-.lab strong{transition:color .2s}
-.lab .top{display:contents}
-.lab .ic{grid-column:1;grid-row:1/3;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:600 18px var(--sans)}
-.lab .st{grid-column:3;grid-row:1/3;align-self:start;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
-.lab .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
-.lab .st.soon::before{background:var(--mint);box-shadow:0 0 8px var(--mint)}
-.lab .st.live::before{background:var(--planet);box-shadow:0 0 8px var(--planet)}
-.lab strong{grid-column:2;grid-row:1;display:block;font:600 14px/20px var(--sans)}
-.lab span.d{grid-column:2;grid-row:2;color:var(--muted);font-size:14px;line-height:20px}
 .posts{list-style:none;margin:0;padding:0}
 .posts li a{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--faint);text-decoration:none}
 .posts li a:hover .t{color:var(--planet)}
@@ -69,7 +64,6 @@ footer{position:relative;max-width:544px;margin:72px auto 0;padding:24px 0 48px;
 @keyframes land{from{opacity:0;transform:scale(.98) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media (max-width:480px){.lab{grid-template-columns:40px 1fr}.lab .st{grid-column:2;grid-row:3;margin-top:6px}}
 </style><style>@view-transition{navigation:auto}</style><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}]}</script></head>
 <body>
 <div class="wrap">
@@ -96,21 +90,9 @@ footer{position:relative;max-width:544px;margin:72px auto 0;padding:24px 0 48px;
 
   <h2 id="labs">Labs</h2>
   <div class="labs">
-    <a class="lab" href="https://thetixplanet.com/">
-      <div class="top"><img class="ic" src="labs/tixplanet/icon.svg" width="40" height="40" alt=""><span class="st live">Live</span></div>
-      <strong>TixPlanet</strong>
-      <span class="d">A fan-to-fan marketplace to buy and sell tickets for concerts, sports and live events.</span>
-    </a>
-    <a class="lab" href="labs/leaflock/">
-      <div class="top"><img class="ic" src="labs/leaflock/icon.svg" alt=""><span class="st soon">Coming soon</span></div>
-      <strong>Leaflock</strong>
-      <span class="d">A document scanner that reads, names and files your papers, sealed on your iPhone.</span>
-    </a>
-    <div class="lab">
-      <div class="top"><span class="ic" style="background:#e4573d;color:#fff6ee" aria-hidden="true">B</span><span class="st">In the works</span></div>
-      <strong>Brightpip</strong>
-      <span class="d">Five minutes a day to understand AI, and to stay safe from it.</span>
-    </div>
+    <a class="lab" href="https://thetixplanet.com/"><img class="ic" src="labs/tixplanet/icon.svg" width="24" height="24" alt=""><strong>TixPlanet</strong><span class="sep">/</span><span class="d">Fan-to-fan ticket marketplace</span></a>
+    <a class="lab" href="labs/leaflock/"><img class="ic" src="labs/leaflock/icon.svg" width="24" height="24" alt=""><strong>Leaflock</strong><span class="sep">/</span><span class="d">Private document scanner for iPhone</span></a>
+    <div class="lab"><span class="ic" style="background:#e4573d;color:#fff6ee" aria-hidden="true">B</span><strong>Brightpip</strong><span class="sep">/</span><span class="d">Learn AI in five minutes a day</span></div>
   </div>
 
   <h2 id="writing">Writing</h2>
