@@ -82,3 +82,32 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 .jp .note.n3{top:74%;left:62%;transform:rotate(-3deg)}
 .jp .note.n4{top:16%;right:6%;width:32%;transform:rotate(3deg)}
 .jp .note.n5{top:82%;left:9%;width:40%;transform:rotate(-2deg)}
+
+/* layouts */
+.jp .tilt-l{transform:rotate(-3deg);transform-origin:left}.jp .tilt-r{transform:rotate(3deg);transform-origin:right;text-align:right}
+.jp .bx{width:1em;height:1em;vertical-align:-.15em;margin-right:.4em;flex:none}
+.jp .todo{list-style:none;margin:.8em 0 0;padding:0}
+.jp .todo li{margin:0 0 .9em;display:flex;align-items:flex-start;gap:.1em;line-height:1.2}
+.jp .todo li:nth-child(odd){transform:rotate(-.8deg)}.jp .todo li:nth-child(even){transform:rotate(.7deg);margin-left:4%}
+.jp .todo b{font-weight:700;margin-right:.25em}
+.jp .scrib{position:relative;display:inline-block}
+.jp .scrib::after{content:"";position:absolute;left:-4%;right:-4%;top:45%;height:.35em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6c8-4 12 3 20-1s12 3 20-1 12 2 18-1' fill='none' stroke='%231d1c19' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
+.jp .sticky{position:absolute;right:8%;bottom:9%;width:32%;aspect-ratio:1;padding:5%;background:#efe3a0;box-shadow:0 6px 10px -6px rgba(0,0,0,.35);transform:rotate(5deg);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.jp.path .road{position:absolute;left:8%;right:8%;top:6%;bottom:6%;width:84%;height:88%;color:var(--ink);opacity:.7}
+.jp .stop{position:absolute;width:40%;font-size:.95em;line-height:1.15}
+.jp .stop.l{left:7%;text-align:right}.jp .stop.r{right:7%}
+.jp .stop::before{content:"";position:absolute;top:.35em;width:.45em;height:.45em;border-radius:50%;background:currentColor}
+.jp .stop.l::before{right:-1em}.jp .stop.r::before{left:-1em}
+.jp .note.n6{bottom:3.5%;left:10%;transform:rotate(-2deg)}
+.jp.ten .big{font-size:calc(var(--pw,450px)*.12);transform:rotate(-4deg);margin:.2em 0 .1em}
+.jp .from{display:block;font-size:.8em;opacity:.7;margin:0 0 1em 30%;transform:rotate(-2deg)}
+.jp.ten p{font-size:1.15em;margin:0 0 .5em}
+.jp .w1{transform:rotate(-1deg)}.jp .w2{margin-left:24%!important;transform:rotate(2deg)}.jp .w3{transform:rotate(-2deg);margin-left:6%!important}.jp .w4{margin-left:14%!important;transform:rotate(1deg)}.jp .w5{transform:rotate(-1.5deg)}
+.jp .circ{position:relative;display:inline-block;padding:0 .15em}
+.jp .circ::after{content:"";position:absolute;inset:-.25em -.35em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M60 4C30 1 4 8 4 20s24 17 50 16 42-6 42-17S70 2 40 6' fill='none' stroke='%231d1c19' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
+.jp .globe{position:absolute;right:9%;bottom:8%;width:22%;transform:rotate(12deg)}
+.jp.places .map{display:block;width:100%;margin:.4em 0 0;color:var(--ink)}
+.jp .pin{position:absolute;font-size:1em}
+.jp .pin.p1{left:24%;top:24%;transform:rotate(-4deg)}.jp .pin.p2{left:50%;top:47%;transform:rotate(3deg)}.jp .pin.p3{right:5%;top:38%;transform:rotate(-6deg)}
+.jp.places .foot{position:absolute;left:9%;right:9%;bottom:9%;transform:rotate(-1deg)}
+.jp .note.n7{right:9%;bottom:7%;transform:rotate(-4deg)}

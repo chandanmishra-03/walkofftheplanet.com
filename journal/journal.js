@@ -5,7 +5,7 @@
   var sec = document.querySelector('.journal'); if (!sec) return;
   var src = Array.prototype.slice.call(sec.querySelectorAll('.jpages > .jp'));
   var scroll = sec.querySelector('.jscroll'), stage = sec.querySelector('.jstage'), book = sec.querySelector('.book');
-  var leaves = [], single = false, raf = 0;
+  var leaves = [], single = false, raf = 0, lastBack = false;
   src.forEach(function (p, i) { var n = p.querySelector('.pn'); if (!n && !p.classList.contains('cover')) { n = document.createElement('span'); n.className = 'pn'; p.appendChild(n); } if (n) n.textContent = i; });
   // Handwriting: every letter sits a little differently, every word has its own pressure
   var seed = 5; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -56,14 +56,15 @@
       book.appendChild(l); leaves.push(l);
     }
     // the last leaf stays on the right so the story ends on an open spread
-    scroll.style.height = (Math.max(1, leaves.length - 1) * 90 + 100) + 'vh';
+    lastBack = !single && src.length % 2 === 0;
+    scroll.style.height = (Math.max(1, leaves.length - (lastBack ? 0 : 1)) * 90 + 100) + 'vh';
     sec.classList.add('ready'); update();
   }
   function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function update() {
     raf = 0;
     var r = scroll.getBoundingClientRect(), span = r.height - innerHeight;
-    var turns = leaves.length - 1, p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) * turns : 0;
+    var turns = leaves.length - (lastBack ? 0 : 1), p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) * turns : 0;
     for (var i = 0; i < leaves.length; i++) {
       var f = Math.max(0, Math.min(1, p - i)), e = ease(f);
       leaves[i].style.transform = 'rotateY(' + (-180 * e).toFixed(2) + 'deg)';
@@ -75,7 +76,9 @@
     // a closed book sits centred; once open it centres the spread; phones always show the right page
     var pw = book.offsetWidth / 2, shift;
     if (single) shift = -pw / 2;
-    else shift = p < 1 ? -pw / 2 * (1 - Math.min(1, p)) : 0;
+    else if (p < 1) shift = -pw / 2 * (1 - p);
+    else if (lastBack && p > leaves.length - 1) shift = pw / 2 * (p - (leaves.length - 1));
+    else shift = 0;
     book.style.transform = 'translateX(' + shift.toFixed(1) + 'px)';
   }
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
