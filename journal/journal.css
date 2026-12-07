@@ -111,3 +111,18 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 .jp .pin.p1{left:24%;top:24%;transform:rotate(-4deg)}.jp .pin.p2{left:50%;top:47%;transform:rotate(3deg)}.jp .pin.p3{right:5%;top:38%;transform:rotate(-6deg)}
 .jp.places .foot{position:absolute;left:9%;right:9%;bottom:9%;transform:rotate(-1deg)}
 .jp .note.n7{right:9%;bottom:7%;transform:rotate(-4deg)}
+
+/* Athena entry */
+.jp.ath h3.long{font-size:calc(var(--pw,450px)*.058);line-height:1.08;letter-spacing:.03em;margin-bottom:.25em}
+.jp .stamps{display:block;width:78%;margin:.1em 0 .7em 2%;transform:rotate(-1.5deg)}
+.pol{position:relative;margin:.3em 0 .6em;padding:3% 3% 9%;background:#fdfcf8;box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 14px -6px rgba(0,0,0,.35);filter:none!important}
+.pol img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.pol.r{float:right;width:40%;margin-left:5%;transform:rotate(3deg)}
+.pol.l{width:66%;margin:2% 0 1.2em 8%;transform:rotate(-3deg)}
+.pol.wide{width:84%;margin:0 auto .9em;padding:2.2%;transform:rotate(-1.5deg)}
+.pol.low{width:34%}
+.jp p.yes{font:400 calc(var(--pw,450px)*.075)/1 'Covered By Your Grace',cursive;text-align:center;transform:rotate(-3deg);margin:.5em 0 0}
+.jp p.yes.end{font-size:calc(var(--pw,450px)*.07);margin:1em 0 .4em}
+.jp .ring{display:block;width:13%;margin:.2em auto 0}
+.jp p.pull{font-size:1.32em;line-height:1.16;margin:18% 6% 0;text-align:center;transform:rotate(-1.5deg)}
+.jp .hearts{display:block;width:30%;margin:1em auto 0}
