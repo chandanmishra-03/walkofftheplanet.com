@@ -13,7 +13,7 @@
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-600.woff2) format('woff2')}
 @font-face{font-family:'Sono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/sono-normal-400.woff2) format('woff2')}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/24px var(--sans);min-height:100vh;
+body{margin:0;color:var(--ink);font:16px/24px var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;min-height:100vh;
 background:radial-gradient(1200px 600px at 85% -10%,rgba(255,138,76,.10),transparent 60%),var(--bg)}
 /* star field: a few hundred bytes of gradients, no images */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
@@ -34,7 +34,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 48px}
 nav a{font:500 14px/20px var(--sans);text-decoration:none;color:var(--ink);border:1px solid var(--faint);border-radius:999px;padding:5px 12px;transition:border-color .2s,color .2s}
 nav a:hover{border-color:var(--planet);color:var(--planet)}
 .bio{font-size:14px;line-height:24px}
-.bio p{margin:0 0 16px}.bio p:first-child{color:#fff}
+.bio p{margin:0 0 16px}
 .bio a{text-decoration-color:var(--planet);text-underline-offset:3px}
 h2{font:14px/20px var(--mono);letter-spacing:normal;text-transform:uppercase;color:var(--muted);margin:56px 0 16px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--faint)}
