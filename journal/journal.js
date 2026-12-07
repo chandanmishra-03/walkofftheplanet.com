@@ -7,7 +7,39 @@
   var scroll = sec.querySelector('.jscroll'), stage = sec.querySelector('.jstage'), book = sec.querySelector('.book');
   var leaves = [], single = false, raf = 0;
   src.forEach(function (p, i) { var n = p.querySelector('.pn'); if (!n && !p.classList.contains('cover')) { n = document.createElement('span'); n.className = 'pn'; p.appendChild(n); } if (n) n.textContent = i; });
-  function face(cls, page) { var f = document.createElement('div'); f.className = 'face ' + cls; if (page) f.appendChild(page.cloneNode(true)); else f.classList.add('blank'); return f; }
+  // Handwriting: every letter sits a little differently, every word has its own pressure
+  var seed = 5; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function hand(el, big) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (t) {
+      var fr = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (word) {
+        if (!word) return; if (/^\s+$/.test(word)) { fr.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span'); w.className = 'w';
+        w.style.setProperty('--o', (.78 + rnd() * .22).toFixed(2));
+        w.style.display = 'inline-block'; w.style.transform = 'translateY(' + ((rnd() - .5) * 2.4).toFixed(1) + 'px) rotate(' + ((rnd() - .5) * 2.2).toFixed(1) + 'deg)';
+        for (var i = 0; i < word.length; i++) {
+          var c = document.createElement('span'); c.className = 'c'; c.textContent = word[i];
+          c.style.transform = 'translateY(' + ((rnd() - .5) * (big ? 3 : 1.6)).toFixed(1) + 'px) rotate(' + ((rnd() - .5) * (big ? 8 : 5)).toFixed(1) + 'deg)';
+          c.style.fontSize = ((big ? 90 : 94) + rnd() * (big ? 20 : 12)).toFixed(0) + '%';
+          if (!big) c.style.fontWeight = (rnd() < .3 ? 500 : 400);
+          w.appendChild(c);
+        }
+        fr.appendChild(w);
+      });
+      t.parentNode.replaceChild(fr, t);
+    });
+  }
+  function face(cls, page) {
+    var f = document.createElement('div'); f.className = 'face ' + cls;
+    if (page) { var c = page.cloneNode(true); seed = 7 + src.indexOf(page) * 131;
+      c.querySelectorAll('p,.date,.note').forEach(function (e) { hand(e, false); e.style.transform = 'rotate(' + ((rnd() - .5) * 1.2).toFixed(2) + 'deg)'; e.style.marginLeft = (rnd() * 6).toFixed(1) + 'px'; });
+      c.querySelectorAll('h3').forEach(function (e) { hand(e, true); });
+      f.appendChild(c); }
+    else f.classList.add('blank');
+    return f;
+  }
   function build() {
     single = innerWidth < 760;
     book.innerHTML = ''; leaves = [];

@@ -1,6 +1,7 @@
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/caveat-var.woff2) format('woff2')}
 /* Journal: a notebook whose pages turn as you scroll. Pages are <article class="jp"> in index.html. */
-.journal{--ink:#2638b3;--paper:#fbfaf4;--paper2:#f4f2e8;margin-top:96px;position:relative}
-html[data-theme=dark] .journal{--ink:#2f43c4}
+.journal{--ink:#1d1c19;--paper:#f3eddc;--paper2:#ebe4cf;margin-top:96px;position:relative}
+html[data-theme=dark] .journal{--ink:#1d1c19}
 .journal>h2{margin:0 0 0;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-page,inherit)}
 .journal .rule{display:block;margin:0 auto 22px}
 .journal .hint{margin:12px 0 0;text-align:center;font:400 13px/1 var(--sans);color:var(--muted)}
@@ -8,7 +9,8 @@ html[data-theme=dark] .journal{--ink:#2f43c4}
 .jstage{margin:0 -24px;position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden;perspective:2400px}
 .book{position:absolute;left:50%;top:50%;margin:calc(var(--bh)/-2) 0 0 calc(var(--bw)/-2);width:var(--bw);height:var(--bh);transition:transform .5s cubic-bezier(.3,.7,.2,1)}
 .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:url(/journal/paper.svg) 0 0/420px 420px,radial-gradient(ellipse 120% 100% at 50% 45%,rgba(255,252,240,.5) 40%,rgba(150,120,70,.16) 100%),var(--paper)}
+.face.back{background-position:137px 211px,0 0,0 0}
 .face.back{transform:rotateY(180deg)}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--shade,0);background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 70%)}
 .face.front{border-radius:0 6px 6px 0;box-shadow:inset 18px 0 22px -18px rgba(0,0,0,.22),0 20px 40px -24px rgba(0,0,0,.35)}
@@ -16,16 +18,31 @@ html[data-theme=dark] .journal{--ink:#2f43c4}
 .face.blank{background:var(--paper2)}
 .single .face.back{background:var(--paper2)}
 /* covers */
-.jp.cover{color:#f3efe2}
-.face:has(.cover){background:#1f2f8f;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:5px 5px}
-.jp.cover .ink{color:#f3efe2}
-.face.coverback{background:#1b2a80}
+.jp.cover{color:#e9e1c9;padding:0}
+.jp.cover>*{filter:none}
+.face:has(.cover){border-radius:4px 10px 10px 4px;box-shadow:inset 3px 0 0 rgba(255,255,255,.05),3px 0 0 #e9dfc4,5px 1px 0 #d9ceb0,0 24px 40px -22px rgba(0,0,0,.6)}
+.face:has(.cover)::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 35%,transparent 70%,rgba(255,255,255,.04));z-index:3}
+.cover .tapes{position:absolute;top:13%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dymo{display:inline-block;padding:.35em .7em .3em;background:linear-gradient(#141414,#0b0b0b);color:#f1f1ec;font:600 clamp(9px,1.1vw,13px)/1 'Courier New',ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 1px 2px rgba(0,0,0,.6);text-shadow:0 0 1px rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.6)}
+.dymo:nth-child(2){transform:rotate(-.8deg) translateX(4px)}
+.cover .snap{position:absolute;left:12%;right:12%;top:33%;height:33%;background:#111;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.cover .snap img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15) brightness(.85)}
+.washi{position:absolute;left:3%;right:3%;bottom:-9%;height:24%;transform:rotate(-1deg);opacity:.92;background:#b84a5c;background-image:radial-gradient(circle at 25% 50%,#f3d9de 18%,transparent 20%),radial-gradient(circle at 75% 50%,#f3d9de 18%,transparent 20%);background-size:14px 12px;mask:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.cover .sticker{position:absolute;right:16%;bottom:9%;width:13%;color:#7fe0c0;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.cover .band{position:absolute;top:-2%;bottom:-2%;right:12%;width:3.2%;background:linear-gradient(90deg,#070707,#1b1b1b 45%,#070707);box-shadow:-1px 0 2px rgba(0,0,0,.6),1px 0 2px rgba(0,0,0,.6)}
+.face:has(.cover){overflow:visible}
+.face:has(.cover)::after{border-radius:inherit}
+.face:has(.cover),.face.coverback{background:url(/journal/leather.svg) 0 0/240px 240px,radial-gradient(ellipse at 40% 30%,#2a2a28,#161615 80%)}
+
 /* page content */
-.jp{position:absolute;inset:0;padding:7% 8% 9%;color:var(--ink);font:400 clamp(13px,1.6vw,18px)/1.45 'Covered By Your Grace','Comic Sans MS',cursive;letter-spacing:.09em;text-transform:uppercase}
-.jp>*{filter:url(#rough)}
-.jp h3{margin:0 0 .3em;font:400 clamp(30px,5.2vw,62px)/.95 'Covered By Your Grace',cursive;letter-spacing:.04em;-webkit-text-stroke:.6px currentColor}
-.jp .date{display:inline-block;margin:0 0 1em;font-size:1.15em;border-bottom:1.5px solid currentColor;padding:0 .3em .1em;transform:rotate(-2deg)}
-.jp p{margin:0 0 .8em}
+.jp{position:absolute;inset:0;padding:7% 8% 9%;color:var(--ink);font:500 clamp(18px,2.2vw,26px)/1.28 'Caveat','Bradley Hand',cursive;letter-spacing:.005em}
+.jp>*{filter:url(#ink)}
+.jp .w{white-space:nowrap}.jp .c{display:inline-block}
+.jp h3{margin:0 0 .35em;font:400 clamp(30px,5vw,58px)/.95 'Covered By Your Grace',cursive;letter-spacing:.05em;text-transform:uppercase;-webkit-text-stroke:.3px currentColor}
+.jp .date{display:inline-block;margin:0 0 .9em;font-size:1.05em;padding:0 .2em .15em;transform:rotate(-2deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5c50-2 110-3 196-1' fill='none' stroke='%231d1c19' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/112% 8px no-repeat}
+.jp{color:var(--ink)}
+.jp p{margin:0 0 .55em}
+.jp .c{opacity:var(--o,1)}
 .jp .pn{position:absolute;bottom:4%;font-size:.8em;opacity:.55;letter-spacing:.05em}
 .face.front .jp .pn{right:6%}.face.back .jp .pn{left:6%}
 .jp.cover .pn{display:none}
@@ -35,3 +52,7 @@ html[data-theme=dark] .journal{--ink:#2f43c4}
 /* no JS: pages are stacked and readable */
 .journal:not(.ready) .jp{position:relative;max-width:560px;min-height:420px;margin:24px auto;background:var(--paper);border-radius:6px;box-shadow:0 12px 30px -20px rgba(0,0,0,.4)}
 .journal.ready .jpages{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ribbon bookmark and side tabs belong to the page block, not the cover */
+.book::after{content:"";position:absolute;left:68%;bottom:-46px;width:12px;height:60px;z-index:0;background:linear-gradient(90deg,#5e1a2c,#8a2a42 50%,#5e1a2c);clip-path:polygon(0 0,100% 0,100% 62%,88% 100%,70% 72%,52% 100%,34% 74%,16% 100%,0 64%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.book::before{content:"04";position:absolute;right:-16px;top:12%;z-index:0;width:22px;padding:5px 0 5px 6px;background:#f2ecbf;color:#b23a3a;font:400 13px/1 'Caveat',cursive;writing-mode:vertical-rl;border-radius:0 3px 3px 0;box-shadow:1px 1px 2px rgba(0,0,0,.2)}
+.single .book::after{left:84%}
