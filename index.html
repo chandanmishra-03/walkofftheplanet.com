@@ -48,6 +48,7 @@ a.lab:hover{transform:translateY(-3px);border-color:#3a3e48}
 .lab .st{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
 .lab .st::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
 .lab .st.soon::before{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.lab .st.live::before{background:var(--planet);box-shadow:0 0 8px var(--planet)}
 .lab strong{display:block;font:600 14px/20px var(--sans)}
 .lab span.d{color:var(--muted);font-size:14px;line-height:20px}
 .posts{list-style:none;margin:0;padding:0}
@@ -93,6 +94,11 @@ footer{position:relative;max-width:544px;margin:72px auto 0;padding:24px 0 48px;
 
   <h2 id="labs">Labs</h2>
   <div class="labs">
+    <a class="lab" href="https://thetixplanet.com/">
+      <div class="top"><img class="ic" src="labs/tixplanet/icon.png" width="40" height="40" alt=""><span class="st live">Live</span></div>
+      <strong>TixPlanet</strong>
+      <span class="d">A fan-to-fan marketplace to buy and sell tickets for concerts, sports and live events.</span>
+    </a>
     <a class="lab" href="labs/leaflock/">
       <div class="top"><img class="ic" src="labs/leaflock/icon.svg" alt=""><span class="st soon">Coming soon</span></div>
       <strong>Leaflock</strong>
