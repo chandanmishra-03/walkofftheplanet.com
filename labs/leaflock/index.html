@@ -74,7 +74,7 @@ h2{margin:0 0 30px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:
 .cmp td{color:var(--muted)}
 .cmp .us{color:var(--accent);font-weight:600;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .cmp thead .us{color:var(--accent)}
-.cmp th:first-child{position:sticky;left:0;background:var(--paper)}
+.cmp th:first-child{position:sticky;left:0;z-index:2;background-color:var(--paper);box-shadow:6px 0 8px -6px rgba(0,0,0,.12)}
 .src{margin:14px 0 0;font-size:12px;color:var(--muted);text-align:center}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .plan{padding:26px 28px}
@@ -167,8 +167,8 @@ section{margin-top:72px}
       <thead><tr><th scope="col"><span class="vh">What the app collects</span></th><th scope="col" class="us">Leaflock</th><th scope="col">Genius Scan</th><th scope="col">Scanner Pro</th><th scope="col">Adobe Scan</th><th scope="col">CamScanner</th></tr></thead>
       <tbody>
         <tr><th scope="row">Data used to track you</th><td class="us">None</td><td>None</td><td>Identifiers</td><td>Identifiers</td><td>Identifiers, usage data</td></tr>
-        <tr><th scope="row">Data linked to your identity</th><td class="us">None</td><td>Email, your content</td><td>None</td><td>Name, email, your content, search history, purchases, IDs, usage</td><td>None</td></tr>
-        <tr><th scope="row">Used for third-party advertising</th><td class="us">Nothing</td><td>Nothing</td><td>Nothing</td><td>Identifiers</td><td>Identifiers, advertising data</td></tr>
+        <tr><th scope="row">Data linked to your identity</th><td class="us">None</td><td>Email, your content</td><td>None</td><td>Name, email, your content, search history, purchases, IDs, usage, diagnostics</td><td>None</td></tr>
+        <tr><th scope="row">Used for third-party advertising</th><td class="us">Nothing</td><td>Nothing</td><td>Nothing</td><td>Identifiers</td><td>Identifiers, usage and ad data</td></tr>
         <tr><th scope="row">Collected for analytics</th><td class="us">Nothing</td><td>Product interaction</td><td>Identifiers, usage, diagnostics</td><td>Identifiers, usage</td><td>Identifiers, usage</td></tr>
         <tr><th scope="row">Data collected in total</th><td class="us">None</td><td>4 categories</td><td>3 categories</td><td>7 categories</td><td>5 categories</td></tr>
       </tbody>
