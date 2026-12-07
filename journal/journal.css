@@ -22,12 +22,15 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 .jp.cover>*{filter:none}
 .face:has(.cover){border-radius:4px 10px 10px 4px;box-shadow:inset 3px 0 0 rgba(255,255,255,.05),3px 0 0 #e9dfc4,5px 1px 0 #d9ceb0,0 24px 40px -22px rgba(0,0,0,.6)}
 .face:has(.cover)::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 35%,transparent 70%,rgba(255,255,255,.04));z-index:3}
-.cover .tapes{position:absolute;top:13%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cover .tapes{position:absolute;top:9%;left:8%;right:18%;display:flex;flex-direction:column;align-items:center;gap:0;color:#f2eee4}
+.cover .tapes h3{margin:0;font-size:clamp(34px,5.4vw,64px);transform:rotate(-3deg);text-shadow:0 0 1px rgba(255,255,255,.4)}
+.cover .tapes p{margin:.2em 0 0;font-size:1.05em;transform:rotate(-1.5deg);opacity:.92}
+.jp.cover .tapes>*{filter:url(#ink)}
 .dymo{display:inline-block;padding:.35em .7em .3em;background:linear-gradient(#141414,#0b0b0b);color:#f1f1ec;font:600 clamp(9px,1.1vw,13px)/1 'Courier New',ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 1px 2px rgba(0,0,0,.6);text-shadow:0 0 1px rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.6)}
 .dymo:nth-child(2){transform:rotate(-.8deg) translateX(4px)}
 .cover .snap{position:absolute;left:12%;right:12%;top:33%;height:33%;box-shadow:0 2px 6px rgba(0,0,0,.6)}
 .cover .snap img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15) brightness(.85)}
-.washi{position:absolute;left:3%;right:3%;bottom:-9%;height:24%;transform:rotate(-1deg);opacity:.92;background:#b84a5c;background-image:radial-gradient(circle at 25% 50%,#f3d9de 18%,transparent 20%),radial-gradient(circle at 75% 50%,#f3d9de 18%,transparent 20%);background-size:14px 12px;mask:none}
+.washi{position:absolute;left:-3%;right:-2%;bottom:-9%;height:24%;transform:rotate(-1deg);opacity:.92;background:#b84a5c;background-image:radial-gradient(circle at 25% 50%,#f3d9de 18%,transparent 20%),radial-gradient(circle at 75% 50%,#f3d9de 18%,transparent 20%);background-size:14px 12px;mask:none}
 .cover .sticker{position:absolute;right:16%;bottom:9%;width:13%;color:#7fe0c0;transform:rotate(-12deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 .cover .band{position:absolute;top:-2%;bottom:-2%;right:12%;width:3.2%;background:linear-gradient(90deg,#070707,#1b1b1b 45%,#070707);box-shadow:-1px 0 2px rgba(0,0,0,.6),1px 0 2px rgba(0,0,0,.6)}
 .face:has(.cover){overflow:visible}
@@ -52,7 +55,3 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 /* no JS: pages are stacked and readable */
 .journal:not(.ready) .jp{position:relative;max-width:560px;min-height:420px;margin:24px auto;background:var(--paper);border-radius:6px;box-shadow:0 12px 30px -20px rgba(0,0,0,.4)}
 .journal.ready .jpages{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* ribbon bookmark and side tabs belong to the page block, not the cover */
-.book::after{content:"";position:absolute;left:68%;bottom:-46px;width:12px;height:60px;z-index:0;background:linear-gradient(90deg,#5e1a2c,#8a2a42 50%,#5e1a2c);clip-path:polygon(0 0,100% 0,100% 62%,88% 100%,70% 72%,52% 100%,34% 74%,16% 100%,0 64%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.book::before{content:"04";position:absolute;right:-16px;top:12%;z-index:0;width:22px;padding:5px 0 5px 6px;background:#f2ecbf;color:#b23a3a;font:400 13px/1 'Caveat',cursive;writing-mode:vertical-rl;border-radius:0 3px 3px 0;box-shadow:1px 1px 2px rgba(0,0,0,.2)}
-.single .book::after{left:84%}
