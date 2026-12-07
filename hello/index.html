@@ -28,9 +28,10 @@ main{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:72px;a
 .letter{font:400 25px/1.6 var(--hand);letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);filter:url(#rough);max-width:430px}
 .letter p{margin:0 0 4px}
 .letter .hi{text-align:center;margin-bottom:22px}
-.letter .mail{text-align:center;margin:10px 0 26px;text-transform:lowercase;letter-spacing:.1em}
+.letter .mail{text-align:center;margin:10px 0 26px;letter-spacing:.1em}
 .letter .mail a{text-decoration:none}
 .letter .mail a:hover{text-decoration:underline wavy}
+.w{white-space:nowrap}.c{display:inline-block}
 .letter .bye{margin-top:8px}
 footer{display:flex;justify-content:center;gap:10px;margin-top:56px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
@@ -43,7 +44,7 @@ footer span{color:var(--grey)}
 @keyframes orbit{to{transform:rotate(360deg)}}
 </style><style>@view-transition{navigation:auto}</style></head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 <div class="wrap">
   <header>
     <a class="mark" href="/"><span class="name">CHANDAN MISHRA</span>
@@ -57,14 +58,26 @@ footer span{color:var(--grey)}
     <img class="photo" src="/hello/photo.jpg" width="350" height="440" alt="Chandan Mishra">
     <div class="letter">
       <p class="hi">Hello,</p>
-      <p>My name is Chandan. I&#39;m <span style="white-space:nowrap">co-founder</span> and CTO of Rubick.ai, and I make small iPhone apps where the AI stays on your phone.</p>
+      <p>My name is Chandan. I'm co-founder and CTO of Rubick.ai, and I spend my days building things with AI, at work and on the side.</p>
       <p>I live in Bengaluru, India.</p>
-      <p>If you'd like to say hello or chat about an idea, email me at</p>
-      <p class="mail"><a href="mailto:support@walkofftheplanet.com">support@walkofftheplanet.com</a></p>
+      <p>If you'd like to say hello or chat about an idea, find me on Instagram at</p>
+      <p class="mail"><a href="https://instagram.com/walkofftheplanet">@walkofftheplanet</a></p>
       <p class="bye">Thanks for stopping by!</p>
     </div>
   </main>
 
   <footer><a href="https://www.linkedin.com/in/chandanmishra3/">LinkedIn</a><span>/</span><a href="https://instagram.com/walkofftheplanet">Instagram</a><span>/</span><a href="https://techcoutureinsights.substack.com/">Substack</a></footer>
 </div>
+<script>
+(function(){var seed=11;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function hand(el){var walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=walk.nextNode())nodes.push(n);
+nodes.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(word){
+if(!word)return;if(/^\s+$/.test(word)){f.appendChild(document.createTextNode(' '));return}
+var w=document.createElement('span');w.className='w';w.style.verticalAlign=((r()-.5)*3).toFixed(1)+'px';
+for(var i=0;i<word.length;i++){var c=document.createElement('span');c.className='c';c.textContent=word[i];
+c.style.transform='translateY('+((r()-.5)*3.2).toFixed(1)+'px) rotate('+((r()-.5)*9).toFixed(1)+'deg)';
+c.style.fontSize=(86+r()*26).toFixed(0)+'%';c.style.marginRight=(r()*2.2).toFixed(1)+'px';w.appendChild(c)}
+f.appendChild(w)});t.parentNode.replaceChild(f,t)})}
+document.querySelectorAll('.letter p,.mark .name').forEach(hand)})();
+</script>
 </body></html>
