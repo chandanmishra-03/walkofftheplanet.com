@@ -1,8 +1,21 @@
-:root{--ever:#14432f;--moss:#2a6b50;--mint:#5fd39a;--paper:#f7f5ee;--ink:#10201a;--muted:#4f5e57}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-header{background:var(--ever);color:var(--paper);padding:28px 24px}header a{color:var(--paper);text-decoration:none;font-weight:600;font-size:22px;letter-spacing:-.01em}
-main{max-width:720px;margin:0 auto;padding:32px 24px 64px}h1{font-size:32px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:32px 0 8px}
-.meta{color:var(--muted);font-size:15px}a{color:var(--moss)}ul{padding-left:20px}li{margin:4px 0}
-.card{background:#fff;border:1px solid #e3e0d6;border-radius:16px;padding:16px 20px;margin:16px 0}
-footer{max-width:720px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:14px}
-@media (prefers-color-scheme:dark){body{background:#0b0f0d;color:#eef3ef}.meta,footer{color:#9aaba2}.card{background:#151b18;border-color:#222b26}a{color:var(--mint)}}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-600.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/outfit-600.woff2) format('woff2')}
+:root{--ink:#1d1d1b;--body:#3a3a36;--muted:#77776f;--grey:#8a8a85;--paper:#fdfdfb;--line:#e6e4dc;--accent:#14432f;--card:#f6f5ef;--specks:url(/hello/specks.svg);color-scheme:light}
+html[data-theme=dark]{--ink:#e9e7df;--body:#c9c7bf;--muted:#97968d;--grey:#8a8a80;--paper:#1c1c18;--line:#34342e;--accent:#5fd39a;--card:#24241f;--specks:url(/hello/specks-dark.svg);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper) var(--specks) repeat;color:var(--ink);font:400 15px/1.7 'Schibsted Grotesk',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{max-width:720px;margin:0 auto;padding:40px 24px 0}
+header a{display:inline-flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font:600 22px/1 'Outfit',system-ui,sans-serif;letter-spacing:-.01em}
+header a::before{content:"";width:34px;height:34px;border-radius:8px;background:url(/labs/leaflock/icon.svg) center/cover}
+main{max-width:720px;margin:0 auto;padding:36px 24px 56px}
+h1{font:600 30px/1.2 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 8px}
+h2{font:600 17px/1.35 'Schibsted Grotesk',system-ui,sans-serif;margin:34px 0 8px}
+p,li{color:var(--body)}strong,b{color:var(--ink);font-weight:600}
+.meta{color:var(--muted);font-size:14px}
+a{color:var(--accent);text-underline-offset:3px}
+ul{padding-left:20px}li{margin:4px 0}
+.card{background:var(--card);border-left:3px solid var(--accent);border-radius:4px;padding:14px 18px;margin:18px 0}
+footer{max-width:720px;margin:0 auto;padding:0 24px 48px;font:600 11px/1.8 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+footer a{color:var(--grey);text-decoration:none}footer a:hover{color:var(--ink)}

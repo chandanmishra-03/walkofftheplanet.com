@@ -1,13 +1,183 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leaflock: private document scanner</title><link rel="stylesheet" href="style.css"><style>@view-transition{navigation:auto}</style><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}]}</script></head>
-<body><header><a href="./">leaflock</a></header><main>
-<h1>Your papers, sealed on your iPhone.</h1>
-<p>Leaflock scans, reads, names and files your documents without a page leaving your phone. Everything is encrypted with a key only your iPhone holds.</p>
-<ul>
-<li>Scans in a second, with searchable text.</li>
-<li>Files itself: names, folders and key details, worked out on your iPhone.</li>
-<li>Encrypted backup to iCloud Drive or Google Drive, opened only with your 24-word key.</li>
-<li>No account. No tracking. Data we collect: none.</li>
-</ul>
-</main><footer><a href="/">Walk off the planet</a> · <a href="support/">Support</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a></footer></body></html>
+<title>Leaflock · Private document scanner for iPhone</title>
+<meta name="description" content="Leaflock scans, reads, names and files your documents on your iPhone, and keeps them encrypted with a key only your iPhone holds. No account. Data we collect: none.">
+<meta name="theme-color" content="#fdfdfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c18" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Leaflock · Private document scanner for iPhone">
+<meta property="og:description" content="Your papers, sealed on your iPhone.">
+<link rel="preload" href="/fonts/schibstedgrotesk-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-600.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/outfit-600.woff2) format('woff2')}
+@font-face{font-family:'Covered By Your Grace';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/coveredbyyourgrace-400.woff2) format('woff2')}
+:root{--ink:#1d1d1b;--body:#3a3a36;--muted:#77776f;--grey:#8a8a85;--paper:#fdfdfb;--line:#e6e4dc;--ever:#14432f;--accent:#14432f;--chip:#eef3ef;--specks:url(/hello/specks.svg);color-scheme:light;--sans:'Schibsted Grotesk',system-ui,Arial,sans-serif;--hand:'Covered By Your Grace','Comic Sans MS',cursive}
+html[data-theme=dark]{--ink:#e9e7df;--body:#c9c7bf;--muted:#97968d;--grey:#8a8a80;--paper:#1c1c18;--line:#34342e;--accent:#5fd39a;--chip:#1f2a24;--specks:url(/hello/specks-dark.svg);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper) var(--specks) repeat;font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:22px 24px 48px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top a,.cap{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
+.top a:hover{color:var(--ink)}
+.theme{width:20px;height:20px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--grey);cursor:pointer}
+.theme:hover{color:var(--ink)}.theme svg{width:15px;height:15px}
+.theme .sun,html[data-theme=dark] .theme .moon{display:none}html[data-theme=dark] .theme .sun{display:block}
+
+.hero{text-align:center;margin:56px auto 0;max-width:620px}
+.hero .icon{width:76px;height:76px;display:block;margin:0 auto 14px;border-radius:18px;box-shadow:0 10px 30px -12px rgba(20,67,47,.55)}
+.word{font:600 30px/1 'Outfit',var(--sans);letter-spacing:-.01em;color:var(--accent);margin:0}
+.hero h1{font:600 34px/1.18 var(--sans);letter-spacing:-.015em;margin:22px 0 14px;text-wrap:balance}
+.hero p{margin:0 auto;max-width:520px;color:var(--body);font-size:16px;text-wrap:pretty}
+.soon{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 16px 9px 13px;border:1px solid var(--line);border-radius:999px;font:600 13px/1 var(--sans);color:var(--ink);background:var(--paper)}
+.soon .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.req{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
+
+.phones{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:28px;margin:64px auto 0}
+.phone{width:236px;margin:0;border-radius:36px;padding:7px;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
+.phone img{display:block;width:100%;height:auto;border-radius:30px;aspect-ratio:1320/2868;background:#f7f5ee}
+.phone:nth-child(2){margin-top:-28px}
+.phones figcaption{position:absolute;font:400 19px/1.2 var(--hand);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);filter:url(#rough)}
+.note1{right:calc(50% + 404px);top:150px;width:130px;text-align:right;transform:rotate(-4deg)}
+.note2{left:calc(50% + 404px);top:330px;width:130px;transform:rotate(4deg)}
+.phones svg.arrow{position:absolute;color:var(--ink);filter:url(#rough)}
+.a1{right:calc(50% + 392px);top:208px}.a2{left:calc(50% + 392px);top:388px}
+
+section{max-width:720px;margin:96px auto 0}
+.rule{display:block;margin:0 auto 22px;color:var(--ink)}
+h2{margin:0 0 30px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;list-style:none;margin:0;padding:0}
+.steps li{text-align:center}
+.steps svg{width:34px;height:34px;color:var(--accent);display:block;margin:0 auto 14px}
+.steps h3{margin:0 0 6px;font:600 15px/1.3 var(--sans)}
+.steps p{margin:0;color:var(--body);font-size:14px;line-height:1.6}
+
+.promise{text-align:center}
+.big{font:600 28px/1.2 var(--sans);letter-spacing:-.01em;margin:0 0 6px}
+.big span{color:var(--accent)}
+.promise .sub{margin:0 auto 34px;color:var(--muted);font-size:14px}
+.list{list-style:none;margin:0 auto;padding:0;max-width:600px;display:grid;gap:14px;text-align:left}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--body);font-size:14px;line-height:1.6}
+.list b{color:var(--ink);font-weight:600}
+.list svg{width:18px;height:18px;margin-top:3px;color:var(--accent)}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan{padding:26px 28px}
+.plan+.plan{border-left:1px solid var(--line)}
+.plan h3{margin:0 0 4px;font:600 15px/1.3 var(--sans)}
+.plan .tag{margin:0 0 14px;color:var(--muted);font-size:13px}
+.plan ul{margin:0;padding:0 0 0 18px;color:var(--body);font-size:14px}
+.plan li{margin:4px 0}
+.never{margin:18px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;position:relative;font:600 15px/1.4 var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:1.6px solid var(--grey);border-bottom:1.6px solid var(--grey);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{margin:0 0 18px;color:var(--body);font-size:14px;max-width:620px}
+
+footer{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:80px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}footer span{color:var(--grey)}
+
+@media (max-width:1120px){.phones figcaption,.phones svg.arrow{display:none}}
+@media (max-width:760px){
+.hero{margin-top:40px}.hero h1{font-size:28px}
+.phones{gap:10px;margin-top:48px}
+.phone{width:38%;max-width:200px;border-radius:24px;padding:4px}.phone img{border-radius:20px}
+.phone:nth-child(1),.phone:nth-child(3){width:28%;margin-top:30px}.phone:nth-child(2){margin-top:0}
+section{margin-top:72px}
+.steps{grid-template-columns:1fr;gap:28px}
+.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--line)}.plan{padding:22px 4px}
+.big{font-size:24px}}
+@media (prefers-reduced-motion:no-preference){.hero,.phones{animation:land .9s cubic-bezier(.2,.7,.2,1) both}.phones{animation-delay:.12s}}
+@keyframes land{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style><style>@view-transition{navigation:auto}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<div class="wrap">
+  <div class="top">
+    <a href="/#labs">← Walk off the planet</a>
+    <button class="theme" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg></button>
+  </div>
+
+  <header class="hero">
+    <img class="icon" src="icon.svg" width="76" height="76" alt="">
+    <p class="word">leaflock</p>
+    <h1>Your papers, sealed on your iPhone.</h1>
+    <p>Leaflock scans, reads, names and files your documents without a single page leaving your phone. Everything is encrypted with a key only your iPhone holds.</p>
+    <span class="soon"><i class="dot"></i>Coming soon to the App Store</span>
+    <span class="req">For iPhone, iOS 26 or later</span>
+  </header>
+
+  <div class="phones">
+    <figure class="phone"><img src="img/filed.webp" width="560" height="1217" alt="Library with a new receipt, and a note saying it was filed in Receipts"></figure>
+    <figure class="phone"><img src="img/document.webp" width="560" height="1217" alt="An electricity bill with key details read on this iPhone: amount due, due date and account number"></figure>
+    <figure class="phone"><img src="img/backup.webp" width="560" height="1217" alt="Backup settings with a recovery key and an iCloud Drive folder"></figure>
+    <figcaption class="note1">read and filed right here</figcaption>
+    <svg class="arrow a1" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 4c14 2 26 12 28 34M32 38l5-9M32 38l-8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <figcaption class="note2">only locked files leave</figcaption>
+    <svg class="arrow a2" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M36 4C22 6 10 16 8 38M8 38l-5-9M8 38l8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <section id="how">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 9h8M8 12h8M8 15h5"/></g></svg><h3>Scan</h3><p>Point your camera at a page. Edges and tilt are straightened in a second, and the text becomes searchable.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12 11.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></g></svg><h3>Reads and files</h3><p>Leaflock names it, puts it in the right folder and pulls out key details like amounts and due dates. All of it on your iPhone.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></g></svg><h3>Sealed</h3><p>Every page is encrypted before it touches storage, with a key kept in your iPhone's Keychain.</p></li>
+    </ol>
+  </section>
+
+  <section class="promise" id="privacy">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>The promise</h2>
+    <p class="big">Data we collect: <span>none.</span></p>
+    <p class="sub">Not "anonymised". Not "only to improve the app". None.</p>
+    <ul class="list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No account.</b> Open the app and start scanning. There is nothing to sign up for.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Reading and filing happen on this iPhone.</b> Text is read with Apple's Vision. Filing uses Apple's on-device model, or an open model you can download once. Never a server, never Private Cloud Compute.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Encrypted with AES-256.</b> Each document has its own key, locked by a master key that never leaves your Keychain.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Backups only hold locked files.</b> Pick a folder in iCloud Drive or Google Drive. It gets sealed files with no names, no text and no pictures anyone can read, opened only with your 24-word recovery key.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No ads, no analytics, no tracking SDKs.</b> We have no servers that receive your documents.</span></li>
+    </ul>
+  </section>
+
+  <section id="pricing">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>Free and Pro</h2>
+    <div class="plans">
+      <div class="plan"><h3>Free, forever</h3><p class="tag">Everything you need to keep papers safe.</p>
+        <ul><li>Unlimited scans</li><li>Search inside every document</li><li>Encryption on every page</li><li>Backup to iCloud Drive</li><li>Auto-filing, key details and Ask for your first 25 scans</li></ul></div>
+      <div class="plan"><h3>Pro</h3><p class="tag">Yearly or once, for life.</p>
+        <ul><li>Auto-filing after your first 25 scans</li><li>Key details and Ask on every document</li><li>Backup to any folder, including Google Drive</li></ul></div>
+    </div>
+    <p class="never">Your documents are never locked behind Pro. You can always open, search and export them.</p>
+  </section>
+
+  <section id="faq">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Can you see my documents?</summary><p>No. Your documents are read, filed and encrypted on your iPhone, and we run no servers that receive them. Even your backups are sealed files we couldn't open.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Scanning, reading, filing and search all work offline. The internet is only used if you choose to download the open filing model once, or to reach the backup folder you picked.</p></details>
+      <details><summary>What happens if I lose my iPhone?</summary><p>Install Leaflock on your new iPhone, tap Restore and enter your 24-word recovery key. Your documents come back from your backup folder. Keep the key somewhere safe: only you have it, so we can't reset it for you.</p></details>
+      <details><summary>Do I need Apple Intelligence?</summary><p>No. If your iPhone has Apple Intelligence, Leaflock uses it. If not, you can download a small open model in Settings that runs on your iPhone. Until then, documents are still filed instantly by simple rules.</p></details>
+      <details><summary>Which languages can it read?</summary><p>Leaflock reads the languages Apple's Vision supports on your iPhone, including English, Japanese, German, French and Spanish. On iOS 27 it also reads Hindi and Marathi.</p></details>
+      <details><summary>Can I get my documents out?</summary><p>Yes, at any time. Share any document as a searchable PDF, or as a password-locked PDF.</p></details>
+    </div>
+  </section>
+
+  <footer><a href="support/">Support</a><span>/</span><a href="privacy/">Privacy</a><span>/</span><a href="terms/">Terms</a><span>/</span><a href="/">Walk off the planet</a></footer>
+</div>
+<script>
+(function(){var b=document.querySelector('.theme'),h=document.documentElement;function lab(){b.setAttribute('aria-label',h.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}lab();
+b.addEventListener('click',function(){h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}lab()})})();
+</script>
+</body></html>
