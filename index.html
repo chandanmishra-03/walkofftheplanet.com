@@ -8,7 +8,8 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
 main{max-width:600px;margin:0 auto;padding:64px 24px 40px}
-.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#14432f,#5fd39a);display:grid;place-items:center;color:#fff;font-weight:600;font-size:22px;text-decoration:none}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#14432f,#5fd39a);display:grid;place-items:center;color:#fff;font-weight:600;font-size:22px;text-decoration:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:20px 0 4px}
 h1 span{color:var(--muted);font-weight:400}
 h1 i{font-family:"New York",ui-serif,Georgia,serif;font-size:1.08em;padding-right:2px}
@@ -28,7 +29,7 @@ li .s{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
 footer{max-width:600px;margin:0 auto;padding:24px 24px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style><style>@view-transition{navigation:auto}</style><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}]}</script></head>
 <body><main>
-<a class="avatar" href="/" aria-label="Home">C</a>
+<a class="avatar" href="/" aria-label="Home"><img src="/avatar.jpg" width="56" height="56" alt="Chandan Mishra"></a>
 <h1>Chandan Mishra <span><i>aka</i> @walkofftheplanet</span></h1>
 <nav><a class="on" href="/">Home</a><a href="#labs">Labs</a><a href="https://instagram.com/walkofftheplanet">Instagram</a><a href="https://www.linkedin.com/in/chandanmishra3/">LinkedIn</a><a href="https://techcoutureinsights.substack.com/">Writing</a></nav>
 
