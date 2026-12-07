@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk off the planet</title>
+<meta name="description" content="Small, private apps made with care by Chandan.">
+<style>
+:root{--bg:#fbfaf7;--ink:#1f1f1a;--muted:#77756d;--line:#e9e6df}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1a;--ink:#ecebe6;--muted:#9c9a92;--line:#33332c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:64px 24px 40px}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#14432f,#5fd39a);display:grid;place-items:center;color:#fff;font-weight:600;font-size:22px;text-decoration:none}
+h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:20px 0 4px}
+h1 span{color:var(--muted);font-weight:400}
+h1 i{font-family:"New York",ui-serif,Georgia,serif;font-size:1.08em;padding-right:2px}
+nav{display:flex;gap:18px;margin:6px 0 32px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}nav a.on{color:var(--ink)}
+p{margin:0 0 14px}a{color:var(--ink)}
+h2{font-size:15px;font-weight:600;margin:44px 0 10px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;align-items:baseline;gap:10px;padding:7px 0}
+li .ic{width:20px;height:20px;border-radius:5px;flex:none;align-self:center;display:grid;place-items:center;font-size:11px}
+li a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+li .d{color:var(--muted)}
+li .s{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+@media (max-width:520px){li{flex-wrap:wrap;row-gap:0}li .d{order:3;flex-basis:100%;padding-left:30px;font-size:15px}}
+@media (prefers-reduced-motion:no-preference){main>*,footer{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}main>*:nth-child(2){animation-delay:0.06s}main>*:nth-child(3){animation-delay:0.12s}main>*:nth-child(4){animation-delay:0.18s}main>*:nth-child(5){animation-delay:0.24s}main>*:nth-child(6){animation-delay:0.30s}main>*:nth-child(7){animation-delay:0.36s}main>*:nth-child(8){animation-delay:0.42s}main>*:nth-child(9){animation-delay:0.48s}main>*:nth-child(10){animation-delay:0.54s}main>*:nth-child(11){animation-delay:0.60s}main>*:nth-child(12){animation-delay:0.66s}footer{animation-delay:.72s}}
+@keyframes rise{from{opacity:0;filter:blur(8px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+footer{max-width:600px;margin:0 auto;padding:24px 24px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style><style>@view-transition{navigation:auto}</style><script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}]}</script></head>
+<body><main>
+<a class="avatar" href="/" aria-label="Home">C</a>
+<h1>Chandan Mishra <span><i>aka</i> @walkofftheplanet</span></h1>
+<nav><a class="on" href="/">Home</a><a href="#labs">Labs</a><a href="https://instagram.com/walkofftheplanet">Instagram</a><a href="https://www.linkedin.com/in/chandanmishra3/">LinkedIn</a><a href="https://techcoutureinsights.substack.com/">Writing</a></nav>
+
+<p>I'm co-founder and CPTO at <a href="https://rubick.ai">Rubick.ai</a>, where we build the AI that runs product catalogs for brands like Amazon, Walmart, Tata and Decathlon.</p>
+<p>I've spent the last eight years putting AI into real products: first employee at Greendeck (Techstars, later acquired by Gtmhub), generative AI for the knowledge base at Leena AI (YC), and co-founder of Togggle, a privacy-first identity platform. MS in AI from Liverpool John Moores, PG in AI from IIIT Bangalore, B.Tech from IIIT Dharwad. YC Startup School '21, Entrepreneur First '22, IS 40 Under 40.</p>
+<p>I also speak and mentor on AI and product at places like IIIT Bangalore, IISc and the French Embassy.</p>
+<p>On the side, I make small, private apps for iPhone, starting with <a href="labs/leaflock/"><em>Leaflock</em></a> and <em>Brightpip</em>. The intelligence runs on your phone, and your data stays there.</p>
+
+<h2 id="labs">Labs</h2>
+<ul>
+<li><img class="ic" src="labs/leaflock/icon.svg" alt=""><a href="labs/leaflock/">Leaflock</a><span class="d">Private document scanner that files itself</span><span class="s">Coming soon</span></li>
+<li><span class="ic" style="background:#e4573d;color:#fff6ee" aria-hidden="true">B</span><span style="font-weight:500">Brightpip</span><span class="d">Understand AI in five minutes a day</span><span class="s">In the works</span></li>
+</ul>
+
+<h2>Say hello</h2>
+<p>Ideas, bugs or just hello: <a href="mailto:support@walkofftheplanet.com">support@walkofftheplanet.com</a>.</p>
+</main>
+<footer>&copy; 2026 Walk off the planet</footer>
+</body>
+</html>
