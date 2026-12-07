@@ -45,9 +45,11 @@ main{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:72px;a
 .labs a:hover img{filter:none}
 .labs .t{font:400 14px/20px var(--sans);color:var(--ink);text-align:left}
 .labs .t .n{font-weight:600}.labs .t .d{color:#77776f}
-.labs a:hover .n{text-decoration:underline;text-underline-offset:4px}
+
+.hl{background-image:linear-gradient(100deg,rgba(255,224,60,0) 0,rgba(255,224,60,.85) 3%,rgba(255,232,90,.75) 50%,rgba(255,220,50,.9) 96%,rgba(255,224,60,0) 100%);background-repeat:no-repeat;background-position:0 70%;background-size:0% 70%;transition:background-size .35s cubic-bezier(.3,.7,.2,1);padding:1px 3px;margin:-1px -3px;border-radius:2px 6px 3px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a:hover .hl,a.hl:hover,a:focus-visible .hl,a.hl:focus-visible{background-size:100% 70%;color:var(--ink)}
 footer{display:flex;justify-content:center;gap:10px;margin-top:56px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer a{text-decoration:none}
 footer span{color:var(--grey)}
 @media (max-width:760px){main{grid-template-columns:1fr;gap:40px;margin-top:40px;justify-items:center}.photo{max-width:300px}.letter{font-size:18px}nav{gap:24px}}
 @media (prefers-reduced-motion:no-preference){
@@ -64,7 +66,7 @@ footer span{color:var(--grey)}
       <svg class="line" width="230" height="8" viewBox="0 0 230 8" aria-hidden="true"><path d="M3 4.5c30-1.6 60-2.4 92-1.6s70 2 132-.4" fill="none" stroke="#2a2a28" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5c40-1 90-1.4 150-.6" fill="none" stroke="#2a2a28" stroke-width=".9" stroke-linecap="round" opacity=".6"/></svg>
     </a>
     <svg class="doodle" width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><circle cx="14" cy="10" r="5.2" fill="none" stroke="#1d1d1b" stroke-width="1.6"/><ellipse cx="14" cy="10.5" rx="12" ry="3.4" fill="none" stroke="#1d1d1b" stroke-width="1.2" transform="rotate(-14 14 10)"/><g class="moon"><circle cx="14" cy="1.6" r="1.6" fill="#1d1d1b"/></g></svg>
-    <nav aria-label="Site"><a href="#labs">Labs</a><a href="/#writing">Writing</a><a href="/hello/" aria-current="page">About</a><a href="https://techcoutureinsights.substack.com/">Blog</a></nav>
+    <nav aria-label="Site"><a class="hl" href="#labs">Labs</a><a class="hl" href="/#writing">Writing</a><a class="hl" href="/hello/" aria-current="page">About</a><a class="hl" href="https://techcoutureinsights.substack.com/">Blog</a></nav>
   </header>
 
   <main>
@@ -83,13 +85,13 @@ footer span{color:var(--grey)}
     <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="#2a2a28" stroke-width="1.3" stroke-linecap="round"/></svg>
     <h2>Labs</h2>
     <ul>
-      <li><a href="https://thetixplanet.com/"><img src="/labs/tixplanet/icon.svg" alt=""><span class="t"><span class="n">TixPlanet</span> <span class="d">/ Fan-to-fan ticket marketplace</span></span></a></li>
-      <li><a href="/labs/leaflock/"><img src="/labs/leaflock/icon.svg" alt=""><span class="t"><span class="n">Leaflock</span> <span class="d">/ Private document scanner for iPhone</span></span></a></li>
-      <li><a href="/#labs"><img src="/labs/brightpip/icon.svg" alt=""><span class="t"><span class="n">Brightpip</span> <span class="d">/ Learn AI in five minutes a day</span></span></a></li>
+      <li><a href="https://thetixplanet.com/"><img src="/labs/tixplanet/icon.svg" alt=""><span class="t hl"><span class="n">TixPlanet</span> <span class="d">/ Fan-to-fan ticket marketplace</span></span></a></li>
+      <li><a href="/labs/leaflock/"><img src="/labs/leaflock/icon.svg" alt=""><span class="t hl"><span class="n">Leaflock</span> <span class="d">/ Private document scanner for iPhone</span></span></a></li>
+      <li><a href="/#labs"><img src="/labs/brightpip/icon.svg" alt=""><span class="t hl"><span class="n">Brightpip</span> <span class="d">/ Learn AI in five minutes a day</span></span></a></li>
     </ul>
   </section>
 
-  <footer><a href="https://www.linkedin.com/in/chandanmishra3/">LinkedIn</a><span>/</span><a href="https://instagram.com/walkofftheplanet">Instagram</a><span>/</span><a href="https://techcoutureinsights.substack.com/">Substack</a></footer>
+  <footer><a class="hl" href="https://www.linkedin.com/in/chandanmishra3/">LinkedIn</a><span>/</span><a class="hl" href="https://instagram.com/walkofftheplanet">Instagram</a><span>/</span><a class="hl" href="https://techcoutureinsights.substack.com/">Substack</a></footer>
 </div>
 <script>
 (function(){var seed=11;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
