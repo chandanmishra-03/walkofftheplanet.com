@@ -5,7 +5,9 @@
   var sec = document.querySelector('.journal'); if (!sec) return;
   var src = Array.prototype.slice.call(sec.querySelectorAll('.jpages > .jp'));
   var scroll = sec.querySelector('.jscroll'), stage = sec.querySelector('.jstage'), book = sec.querySelector('.book');
-  var leaves = [], single = false, raf = 0, lastBack = false;
+  var leaves = [], single = false, raf = 0, lastBack = false, built = false;
+  // touch screens get per-word jitter only: far fewer elements for Safari to lay out
+  var lite = matchMedia('(hover:none)').matches || innerWidth < 760;
   src.forEach(function (p, i) { var n = p.querySelector('.pn'); if (!n && !p.classList.contains('cover')) { n = document.createElement('span'); n.className = 'pn'; p.appendChild(n); } if (n) n.textContent = i; });
   // Handwriting: every letter sits a little differently, every word has its own pressure
   var seed = 5; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -19,6 +21,7 @@
         var w = document.createElement('span'); w.className = 'w';
         w.style.setProperty('--o', (.78 + rnd() * .22).toFixed(2));
         w.style.display = 'inline-block'; w.style.transform = 'translateY(' + ((rnd() - .5) * 2.4).toFixed(1) + 'px) rotate(' + ((rnd() - .5) * 2.2).toFixed(1) + 'deg)';
+        if (lite && !big) { w.textContent = word; fr.appendChild(w); return; }
         for (var i = 0; i < word.length; i++) {
           var c = document.createElement('span'); c.className = 'c'; c.textContent = word[i];
           c.style.transform = 'translateY(' + ((rnd() - .5) * (big ? 3 : 1.6)).toFixed(1) + 'px) rotate(' + ((rnd() - .5) * (big ? 8 : 5)).toFixed(1) + 'deg)';
@@ -58,7 +61,7 @@
     // the last leaf stays on the right so the story ends on an open spread
     lastBack = !single && src.length % 2 === 0;
     scroll.style.height = (Math.max(1, leaves.length - (lastBack ? 0 : 1)) * 90 + 100) + 'vh';
-    sec.classList.add('ready'); update();
+    built = true; sec.classList.add('ready'); update();
   }
   function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function update() {
@@ -69,6 +72,9 @@
       var f = Math.max(0, Math.min(1, p - i)), e = ease(f);
       leaves[i].style.transform = 'rotateY(' + (-180 * e).toFixed(2) + 'deg)';
       leaves[i].style.zIndex = f < .5 ? 100 + leaves.length - i : 200 + i;
+      // only the leaves around the open spread are drawn
+      var off = i < Math.floor(p) - 1 || i > Math.floor(p) + 1;
+      if (off !== leaves[i].classList.contains('off')) leaves[i].classList.toggle('off', off);
       var sh = Math.sin(e * Math.PI) * .9;
       leaves[i].firstChild.style.setProperty('--shade', sh.toFixed(3));
       leaves[i].lastChild.style.setProperty('--shade', sh.toFixed(3));
@@ -81,7 +87,11 @@
     else shift = 0;
     book.style.transform = 'translateX(' + shift.toFixed(1) + 'px)';
   }
-  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  var t, lastW = innerWidth; addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(build, 150); });
-  build();
+  addEventListener('scroll', function () { if (built && !raf) raf = requestAnimationFrame(update); }, { passive: true });
+  var t, lastW = innerWidth; addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(function () { if (built) build(); }, 150); });
+  // build the book only when the reader gets near it
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); build(); } }, { rootMargin: '150% 0px' });
+    io.observe(sec);
+  } else build();
 })();

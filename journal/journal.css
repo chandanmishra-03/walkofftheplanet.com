@@ -9,7 +9,7 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 .jstage{margin:0 -24px;position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden;perspective:2400px}
 .book{position:absolute;left:50%;top:50%;margin:calc(var(--bh)/-2) 0 0 calc(var(--bw)/-2);width:var(--bw);height:var(--bh);transition:transform .5s cubic-bezier(.3,.7,.2,1)}
 .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:url(/journal/paper.svg) 0 0/420px 420px,radial-gradient(ellipse 120% 100% at 50% 45%,rgba(255,252,240,.5) 40%,rgba(150,120,70,.16) 100%),var(--paper)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:url(/journal/paper.webp) 0 0/420px 420px,radial-gradient(ellipse 120% 100% at 50% 45%,rgba(255,252,240,.5) 40%,rgba(150,120,70,.16) 100%),var(--paper)}
 .face.back{background-position:137px 211px,0 0,0 0}
 .face.back{transform:rotateY(180deg)}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--shade,0);background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 70%)}
@@ -35,7 +35,7 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 .cover .band{position:absolute;top:-2%;bottom:-2%;right:12%;width:3.2%;background:linear-gradient(90deg,#070707,#1b1b1b 45%,#070707);box-shadow:-1px 0 2px rgba(0,0,0,.6),1px 0 2px rgba(0,0,0,.6)}
 .face:has(.cover){overflow:visible}
 .face:has(.cover)::after{border-radius:inherit}
-.face:has(.cover),.face.coverback{background:url(/journal/leather.svg) 0 0/240px 240px,radial-gradient(ellipse at 40% 30%,#2a2a28,#161615 80%)}
+.face:has(.cover),.face.coverback{background:url(/journal/leather.webp) 0 0/240px 240px,radial-gradient(ellipse at 40% 30%,#2a2a28,#161615 80%)}
 
 /* page content */
 .jp{position:absolute;inset:0;padding:7% 8% 9%;color:var(--ink);font:500 calc(var(--pw,450px)*.046)/1.26 'Caveat','Bradley Hand',cursive;letter-spacing:.005em}
@@ -126,3 +126,7 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 .jp .ring{display:block;width:13%;margin:.2em auto 0}
 .jp p.pull{font-size:1.32em;line-height:1.16;margin:18% 6% 0;text-align:center;transform:rotate(-1.5deg)}
 .jp .hearts{display:block;width:30%;margin:1em auto 0}
+
+/* phones and touch screens: skip the live SVG ink filter, it makes Safari repaint every frame */
+@media (hover:none),(max-width:760px){.jp>*,.jp.cover .tapes>*{filter:none}}
+.leaf.off{display:none}
