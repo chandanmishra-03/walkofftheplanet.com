@@ -34,6 +34,7 @@ a{color:inherit}
 .hero h1{font:600 34px/1.18 var(--sans);letter-spacing:-.015em;margin:22px 0 14px;text-wrap:balance}
 .hero p{margin:0 auto;max-width:520px;color:var(--body);font-size:16px;text-wrap:pretty}
 .soon{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 16px 9px 13px;border:1px solid var(--line);border-radius:999px;font:600 13px/1 var(--sans);color:var(--ink);background:var(--paper)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .soon .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .req{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
 
@@ -65,6 +66,16 @@ h2{margin:0 0 30px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:
 .list b{color:var(--ink);font-weight:600}
 .list svg{width:18px;height:18px;margin-top:3px;color:var(--accent)}
 
+.cmp{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -24px;padding:0 24px}
+.cmp table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;line-height:1.45}
+.cmp th,.cmp td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{font:600 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink)}
+.cmp tbody th{font-weight:600;color:var(--ink);width:24%}
+.cmp td{color:var(--muted)}
+.cmp .us{color:var(--accent);font-weight:600;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.cmp thead .us{color:var(--accent)}
+.cmp th:first-child{position:sticky;left:0;background:var(--paper)}
+.src{margin:14px 0 0;font-size:12px;color:var(--muted);text-align:center}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .plan{padding:26px 28px}
 .plan+.plan{border-left:1px solid var(--line)}
@@ -147,6 +158,22 @@ section{margin-top:72px}
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Backups only hold locked files.</b> Pick a folder in iCloud Drive or Google Drive. It gets sealed files with no names, no text and no pictures anyone can read, opened only with your 24-word recovery key.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No ads, no analytics, no tracking SDKs.</b> We have no servers that receive your documents.</span></li>
     </ul>
+  </section>
+
+  <section id="compare">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>Compared with popular scanners</h2>
+    <div class="cmp"><table>
+      <thead><tr><th scope="col"><span class="vh">What the app collects</span></th><th scope="col" class="us">Leaflock</th><th scope="col">Genius Scan</th><th scope="col">Scanner Pro</th><th scope="col">Adobe Scan</th><th scope="col">CamScanner</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Data used to track you</th><td class="us">None</td><td>None</td><td>Identifiers</td><td>Identifiers</td><td>Identifiers, usage data</td></tr>
+        <tr><th scope="row">Data linked to your identity</th><td class="us">None</td><td>Email, your content</td><td>None</td><td>Name, email, your content, search history, purchases, IDs, usage</td><td>None</td></tr>
+        <tr><th scope="row">Used for third-party advertising</th><td class="us">Nothing</td><td>Nothing</td><td>Nothing</td><td>Identifiers</td><td>Identifiers, advertising data</td></tr>
+        <tr><th scope="row">Collected for analytics</th><td class="us">Nothing</td><td>Product interaction</td><td>Identifiers, usage, diagnostics</td><td>Identifiers, usage</td><td>Identifiers, usage</td></tr>
+        <tr><th scope="row">Data collected in total</th><td class="us">None</td><td>4 categories</td><td>3 categories</td><td>7 categories</td><td>5 categories</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">From each app's privacy label on the US App Store, as declared by its developer, December 2026. Leaflock collects no data by design.</p>
   </section>
 
   <section id="pricing">
