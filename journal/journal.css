@@ -130,3 +130,14 @@ html[data-theme=dark] .journal{--ink:#1d1c19}
 /* phones and touch screens: skip the live SVG ink filter, it makes Safari repaint every frame */
 @media (hover:none),(max-width:760px){.jp>*,.jp.cover .tapes>*{filter:none}}
 .leaf.off{display:none}
+
+/* IIIT Dharwad entry */
+.jp.edu h3.long{font-size:calc(var(--pw,450px)*.066)}
+.jp .site{display:block;width:44%;margin:-.2em 0 .5em auto;transform:rotate(1.5deg)}
+.jp p.aside{font-size:1.3em;margin:.6em 0 .6em 18%;transform:rotate(-2deg)}
+.jp .whens{margin:.7em 0 .8em 6%;padding-left:6%;border-left:1.5px solid currentColor;border-image:none}
+.jp .whens p{margin:0 0 .35em}
+.jp.edu p.pull{margin:9% 3% 0;font-size:1.25em}
+.jp .stamp{position:absolute;top:5%;right:7%;padding:.1em .45em;border:2px solid currentColor;border-radius:4px;font:400 calc(var(--pw,450px)*.034)/1.2 'Covered By Your Grace',cursive;letter-spacing:.12em;text-transform:uppercase;opacity:.6;transform:rotate(8deg)}
+.jp.edu h3.long{margin-top:1.1em}
+.jp .sprout{display:block;width:20%;margin:1.2em auto 0}
