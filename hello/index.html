@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hello · Chandan Mishra</title>
+<meta name="description" content="Chandan Mishra, co-founder and CTO of Rubick.ai, makes small iPhone apps where the intelligence stays on your phone.">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/coveredbyyourgrace-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Covered By Your Grace';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/coveredbyyourgrace-400.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-600.woff2) format('woff2')}
+:root{--ink:#1d1d1b;--pencil:#2a2a28;--grey:#8a8a85;--paper:#fdfdfb;--hand:'Covered By Your Grace','Comic Sans MS',cursive;--sans:'Schibsted Grotesk',system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper) url(/hello/specks.svg) repeat;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:28px 24px 48px}
+header{text-align:center}
+.mark{display:inline-block;text-decoration:none}
+.mark .name{font:400 34px/1 var(--hand);letter-spacing:.14em;color:var(--pencil);filter:url(#rough)}
+.mark svg.line{display:block;margin:2px auto 0}
+.doodle{display:block;margin:12px auto 0}
+nav{display:flex;justify-content:center;gap:40px;margin-top:14px;flex-wrap:wrap}
+nav a{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:72px;align-items:center;margin-top:64px}
+.photo{width:100%;aspect-ratio:350/440;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.letter{font:400 25px/1.6 var(--hand);letter-spacing:.14em;text-transform:uppercase;color:var(--pencil);filter:url(#rough);max-width:430px}
+.letter p{margin:0 0 4px}
+.letter .hi{text-align:center;margin-bottom:22px}
+.letter .mail{text-align:center;margin:10px 0 26px;text-transform:lowercase;letter-spacing:.1em}
+.letter .mail a{text-decoration:none}
+.letter .mail a:hover{text-decoration:underline wavy}
+.letter .bye{margin-top:8px}
+footer{display:flex;justify-content:center;gap:10px;margin-top:56px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer span{color:var(--grey)}
+@media (max-width:760px){main{grid-template-columns:1fr;gap:40px;margin-top:40px;justify-items:center}.photo{max-width:300px}.letter{font-size:21px}nav{gap:24px}}
+@media (prefers-reduced-motion:no-preference){
+.photo,.letter{opacity:0;animation:land .9s cubic-bezier(.2,.7,.2,1) forwards}.letter{animation-delay:.15s}
+.doodle .moon{transform-origin:14px 10px;animation:orbit 9s linear infinite}}
+@keyframes land{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+</style><style>@view-transition{navigation:auto}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
+<div class="wrap">
+  <header>
+    <a class="mark" href="/"><span class="name">CHANDAN MISHRA</span>
+      <svg class="line" width="230" height="8" viewBox="0 0 230 8" aria-hidden="true"><path d="M3 4.5c30-1.6 60-2.4 92-1.6s70 2 132-.4" fill="none" stroke="#2a2a28" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5c40-1 90-1.4 150-.6" fill="none" stroke="#2a2a28" stroke-width=".9" stroke-linecap="round" opacity=".6"/></svg>
+    </a>
+    <svg class="doodle" width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><circle cx="14" cy="10" r="5.2" fill="none" stroke="#1d1d1b" stroke-width="1.6"/><ellipse cx="14" cy="10.5" rx="12" ry="3.4" fill="none" stroke="#1d1d1b" stroke-width="1.2" transform="rotate(-14 14 10)"/><g class="moon"><circle cx="14" cy="1.6" r="1.6" fill="#1d1d1b"/></g></svg>
+    <nav aria-label="Site"><a href="/#labs">Labs</a><a href="/#writing">Writing</a><a href="/hello/" aria-current="page">About</a><a href="https://techcoutureinsights.substack.com/">Blog</a></nav>
+  </header>
+
+  <main>
+    <img class="photo" src="/hello/photo.jpg" width="350" height="440" alt="Chandan Mishra">
+    <div class="letter">
+      <p class="hi">Hello,</p>
+      <p>My name is Chandan. I&#39;m <span style="white-space:nowrap">co-founder</span> and CTO of Rubick.ai, and I make small iPhone apps where the AI stays on your phone.</p>
+      <p>I live in Bengaluru, India.</p>
+      <p>If you'd like to say hello or chat about an idea, email me at</p>
+      <p class="mail"><a href="mailto:support@walkofftheplanet.com">support@walkofftheplanet.com</a></p>
+      <p class="bye">Thanks for stopping by!</p>
+    </div>
+  </main>
+
+  <footer><a href="https://www.linkedin.com/in/chandanmishra3/">LinkedIn</a><span>/</span><a href="https://instagram.com/walkofftheplanet">Instagram</a><span>/</span><a href="https://techcoutureinsights.substack.com/">Substack</a></footer>
+</div>
+</body></html>
