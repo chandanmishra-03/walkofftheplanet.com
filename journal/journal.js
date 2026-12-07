@@ -44,7 +44,7 @@
     single = innerWidth < 760;
     book.innerHTML = ''; leaves = [];
     var vw = innerWidth, vh = Math.max(innerHeight, screen.height * .8), ph = Math.min(vh * .78, single ? (vw * .86) * 1.38 : (vw * .9 / 2) * 1.38, 640), pw = ph / 1.38;
-    book.style.setProperty('--bw', (pw * 2) + 'px'); book.style.setProperty('--bh', ph + 'px');
+    book.style.setProperty('--bw', (pw * 2) + 'px'); book.style.setProperty('--pw', pw + 'px'); book.style.setProperty('--bh', ph + 'px');
     stage.classList.toggle('single', single);
     var step = single ? 1 : 2;
     for (var i = 0; i < src.length; i += step) {
