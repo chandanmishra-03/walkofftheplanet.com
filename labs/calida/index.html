@@ -13,9 +13,10 @@
 <style>
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-400.woff2) format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-600.woff2) format('woff2')}
+@font-face{font-family:'Covered By Your Grace';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/coveredbyyourgrace-400.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ebgaramond-regular.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ebgaramond-medium.woff2) format('woff2')}
-:root{--ink:#1d1d1b;--body:#3a3a36;--muted:#77776f;--grey:#8a8a85;--paper:#fdfdfb;--line:#e6e4dc;--accent:#a85a0c;--sun:#f7a548;--specks:url(/hello/specks.svg);color-scheme:light;--sans:'Schibsted Grotesk',system-ui,Arial,sans-serif;--serif:'EB Garamond',Garamond,Georgia,serif}
+:root{--ink:#1d1d1b;--body:#3a3a36;--muted:#77776f;--grey:#8a8a85;--paper:#fdfdfb;--line:#e6e4dc;--accent:#a85a0c;--sun:#f7a548;--specks:url(/hello/specks.svg);color-scheme:light;--sans:'Schibsted Grotesk',system-ui,Arial,sans-serif;--serif:'EB Garamond',Garamond,Georgia,serif;--hand:'Covered By Your Grace','Comic Sans MS',cursive}
 html[data-theme=dark]{--ink:#e9e7df;--body:#c9c7bf;--muted:#97968d;--grey:#8a8a80;--paper:#1c1c18;--line:#34342e;--accent:#f7a548;--specks:url(/hello/specks-dark.svg);color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--paper);scroll-behavior:smooth}
@@ -38,17 +39,27 @@ a{color:inherit}
 .soon .dot{width:7px;height:7px;border-radius:50%;background:var(--sun)}
 .req{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
 
+.phones{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:28px;margin:64px auto 0}
+.phone{width:236px;margin:0;border-radius:36px;padding:7px;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
+html[data-theme=dark] .phone{box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.phone img{display:block;width:100%;height:auto;border-radius:30px;aspect-ratio:393/852;background:#000}
+.phone:nth-child(2){margin-top:-28px}
+.phones figcaption{position:absolute;font:400 19px/1.2 var(--hand);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);filter:url(#rough)}
+.note1{right:calc(50% + 404px);top:150px;width:130px;text-align:right;transform:rotate(-4deg)}
+.note2{left:calc(50% + 404px);top:330px;width:130px;transform:rotate(4deg)}
+.phones svg.arrow{position:absolute;color:var(--ink);filter:url(#rough)}
+.a1{right:calc(50% + 392px);top:208px}.a2{left:calc(50% + 392px);top:388px}
+
 section{max-width:720px;margin:96px auto 0}
 .rule{display:block;margin:0 auto 22px;color:var(--ink)}
 h2{margin:0 0 30px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 
-.looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
-.looks li{display:grid;grid-template-columns:14px 1fr;gap:0 14px;align-items:baseline}
-.looks i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.08);transform:translateY(1px)}
-html[data-theme=dark] .looks i{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
-.looks b{font:500 23px/1.1 var(--serif);color:var(--ink)}
-.looks .k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:8px}
-.looks p{grid-column:2;margin:4px 0 0;color:var(--body);font-size:14px;line-height:1.55}
+#looks{max-width:960px}
+.looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px 16px}
+.looks img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--line)}
+.looks b{display:block;margin-top:10px;font:500 21px/1.1 var(--serif);color:var(--ink)}
+.looks .k{display:block;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.looks p{margin:5px 0 0;color:var(--body);font-size:13px;line-height:1.5}
 .after{margin:30px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;list-style:none;margin:0;padding:0}
@@ -82,17 +93,24 @@ details p{margin:0 0 18px;color:var(--body);font-size:14px;max-width:620px}
 footer{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:80px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}
 
+@media (max-width:1120px){.phones figcaption,.phones svg.arrow{display:none}}
+@media (max-width:960px){.looks{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
+.phones{gap:10px;margin-top:48px}
+.phone{width:38%;max-width:200px;border-radius:24px;padding:4px}.phone img{border-radius:20px}
+.phone:nth-child(1),.phone:nth-child(3){width:28%;margin-top:30px}.phone:nth-child(2){margin-top:0}
+
 .hero{margin-top:40px}.hero h1{font-size:29px}.hero .word{font-size:38px}
 section{margin-top:72px}
-.looks{grid-template-columns:1fr;gap:22px}
+.looks{grid-template-columns:1fr 1fr;gap:24px 14px}
 .steps{grid-template-columns:1fr;gap:28px}
 .kit{columns:1}
 .big{font-size:27px}}
-@media (prefers-reduced-motion:no-preference){.hero{animation:land .9s cubic-bezier(.2,.7,.2,1) both}}
+@media (prefers-reduced-motion:no-preference){.hero,.phones{animation:land .9s cubic-bezier(.2,.7,.2,1) both}.phones{animation-delay:.12s}}
 @keyframes land{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style><style>@view-transition{navigation:auto}</style></head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
 <div class="wrap">
   <div class="top">
     <a href="/#labs">← Walk off the planet</a>
@@ -108,22 +126,32 @@ section{margin-top:72px}
     <span class="req">For iPhone, iOS 18 or later</span>
   </header>
 
+  <div class="phones">
+    <figure class="phone"><img src="img/looks.webp" width="560" height="1213" alt="The Looks sheet over the camera, showing all ten looks with Verano selected"></figure>
+    <figure class="phone"><img src="img/camera.webp" width="560" height="1213" alt="The Calida camera with a bridge at sunset in the viewfinder and the Siesta look picked"></figure>
+    <figure class="phone"><img src="img/edit.webp" width="560" height="1213" alt="Editing a portrait with the Plata look at strength 80, split with the original"></figure>
+    <figcaption class="note1">all ten looks, all free</figcaption>
+    <svg class="arrow a1" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 4c14 2 26 12 28 34M32 38l5-9M32 38l-8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <figcaption class="note2">your original is always kept</figcaption>
+    <svg class="arrow a2" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M36 4C22 6 10 16 8 38M8 38l-5-9M8 38l8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
   <section id="looks">
     <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
     <h2>Ten looks</h2>
     <ul class="looks">
-      <li style="--c:#f2b36b"><i></i><span><b>Siesta</b><span class="k">Color negative</span></span><p>Soft afternoon light, golden mids, highlights that never clip.</p></li>
-      <li style="--c:#d8342a"><i></i><span><b>Mercado</b><span class="k">Slide</span></span><p>Rich reds, deep shadows, colors that pop like a market stall.</p></li>
-      <li style="--c:#9fc9c0"><i></i><span><b>Bruma</b><span class="k">Pastel negative</span></span><p>Misty and airy, lifted blacks, minty greens, gentle skin.</p></li>
-      <li style="--c:#3fb6e0"><i></i><span><b>Verano</b><span class="k">Disposable</span></span><p>Bright, cyan skies, warm skin, that party-camera punch.</p></li>
-      <li style="--c:#2f6f73"><i></i><span><b>Noche</b><span class="k">Tungsten cinema</span></span><p>Teal shadows, warm practicals, a red glow around lights.</p></li>
-      <li style="--c:#b9b4ad"><i></i><span><b>Plata</b><span class="k">Black and white</span></span><p>Silver midtones, open shadows, fine even grain.</p></li>
-      <li style="--c:#2b2b2b"><i></i><span><b>Carbón</b><span class="k">Pushed black and white</span></span><p>Hard contrast, inky blacks, heavy grain, pure drama.</p></li>
-      <li style="--c:#b4a6e6"><i></i><span><b>Digi 05</b><span class="k">2000s digicam</span></span><p>Cool crisp whites, glowing highlights and a date stamp.</p></li>
-      <li style="--c:#c9a26a"><i></i><span><b>Polvo</b><span class="k">Expired film</span></span><p>Faded, warm cast, green shadows, a little unpredictable.</p></li>
-      <li style="--c:#e9a04a"><i></i><span><b>Miel</b><span class="k">Portrait negative</span></span><p>Honey skin, muted greens, creamy and forgiving.</p></li>
+      <li><img src="looks/siesta.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Siesta look"><b>Siesta</b><span class="k">Color negative</span><p>Soft afternoon light, golden mids, highlights that never clip.</p></li>
+      <li><img src="looks/mercado.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Mercado look"><b>Mercado</b><span class="k">Slide</span><p>Rich reds, deep shadows, colors that pop like a market stall.</p></li>
+      <li><img src="looks/bruma.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Bruma look"><b>Bruma</b><span class="k">Pastel negative</span><p>Misty and airy, lifted blacks, minty greens, gentle skin.</p></li>
+      <li><img src="looks/verano.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Verano look"><b>Verano</b><span class="k">Disposable</span><p>Bright, cyan skies, warm skin, that party-camera punch.</p></li>
+      <li><img src="looks/noche.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Noche look"><b>Noche</b><span class="k">Tungsten cinema</span><p>Teal shadows, warm practicals, a red glow around lights.</p></li>
+      <li><img src="looks/plata.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Plata look"><b>Plata</b><span class="k">Black and white</span><p>Silver midtones, open shadows, fine even grain.</p></li>
+      <li><img src="looks/carbon.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Carbón look"><b>Carbón</b><span class="k">Pushed black and white</span><p>Hard contrast, inky blacks, heavy grain, pure drama.</p></li>
+      <li><img src="looks/digi.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Digi 05 look"><b>Digi 05</b><span class="k">2000s digicam</span><p>Cool crisp whites, glowing highlights and a date stamp.</p></li>
+      <li><img src="looks/polvo.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Polvo look"><b>Polvo</b><span class="k">Expired film</span><p>Faded, warm cast, green shadows, a little unpredictable.</p></li>
+      <li><img src="looks/miel.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Miel look"><b>Miel</b><span class="k">Portrait negative</span><p>Honey skin, muted greens, creamy and forgiving.</p></li>
     </ul>
-    <p class="after">Each look has its own curve, grain and glow. Turn its strength up or down to taste.</p>
+    <p class="after">Each look has its own curve, grain and glow. Turn its strength up or down to taste.<br>Sample photos from Unsplash by Sid Saxena, Ben O’Bro, Anneliese Phillips, Massimiliano Morosinotto, Good Faces, Silas Baisch, Derek Thomson, Huzaifa Tariq and Johannes Andersson, shown here in Calida’s looks.</p>
   </section>
 
   <section id="how">
