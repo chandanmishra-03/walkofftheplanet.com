@@ -49,6 +49,7 @@ html[data-theme=dark] .phone{box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1
 .note2{left:calc(50% + 404px);top:330px;width:130px;transform:rotate(4deg)}
 .phones svg.arrow{position:absolute;color:var(--ink);filter:url(#rough)}
 .a1{right:calc(50% + 392px);top:208px}.a2{left:calc(50% + 392px);top:388px}
+.swipe{display:none}
 
 section{max-width:720px;margin:96px auto 0}
 .rule{display:block;margin:0 auto 22px;color:var(--ink)}
@@ -96,9 +97,11 @@ footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}
 @media (max-width:1120px){.phones figcaption,.phones svg.arrow{display:none}}
 @media (max-width:960px){.looks{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
-.phones{gap:10px;margin-top:48px}
-.phone{width:38%;max-width:200px;border-radius:24px;padding:4px}.phone img,.phone video{border-radius:20px}
-.phone:nth-child(1),.phone:nth-child(3){width:28%;margin-top:30px}.phone:nth-child(2){margin-top:0}
+.phones{justify-content:flex-start;gap:16px;margin:40px -24px 0;padding:6px 15% 24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.phone{flex:0 0 70%;width:auto;max-width:300px;border-radius:34px;padding:6px;scroll-snap-align:center}.phone img,.phone video{border-radius:28px}
+.phone:nth-child(2){margin-top:0}
+.swipe{display:block;margin:2px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 
 .hero{margin-top:40px}.hero h1{font-size:29px}.hero .word{font-size:38px}
 section{margin-top:72px}
@@ -135,6 +138,7 @@ section{margin-top:72px}
     <figcaption class="note2">your original is always kept</figcaption>
     <svg class="arrow a2" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M36 4C22 6 10 16 8 38M8 38l-5-9M8 38l8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
+  <p class="swipe">Swipe to see more screens</p>
 
   <section id="looks">
     <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
@@ -206,6 +210,7 @@ section{margin-top:72px}
   <footer><a href="support/">Support</a><span>/</span><a href="privacy/">Privacy</a><span>/</span><a href="terms/">Terms</a><span>/</span><a href="/">Walk off the planet</a></footer>
 </div>
 <script>
+(function(){var r=document.querySelector('.phones'),m=r&&r.children[1];if(r&&m&&r.scrollWidth>r.clientWidth)r.scrollLeft=m.offsetLeft-(r.clientWidth-m.offsetWidth)/2})();
 (function(){var v=document.querySelector('.phones video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();
 (function(){var b=document.querySelector('.theme'),h=document.documentElement;function lab(){b.setAttribute('aria-label',h.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}lab();
 b.addEventListener('click',function(){h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}lab()})})();
