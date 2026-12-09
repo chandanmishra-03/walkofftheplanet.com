@@ -42,7 +42,7 @@ a{color:inherit}
 .phones{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:28px;margin:64px auto 0}
 .phone{width:236px;margin:0;border-radius:36px;padding:7px;background:#111;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
 html[data-theme=dark] .phone{box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
-.phone img{display:block;width:100%;height:auto;border-radius:30px;aspect-ratio:393/852;background:#000}
+.phone img,.phone video{display:block;width:100%;height:auto;border-radius:30px;aspect-ratio:393/852;background:#000;object-fit:cover}
 .phone:nth-child(2){margin-top:-28px}
 .phones figcaption{position:absolute;font:400 19px/1.2 var(--hand);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);filter:url(#rough)}
 .note1{right:calc(50% + 404px);top:150px;width:130px;text-align:right;transform:rotate(-4deg)}
@@ -97,7 +97,7 @@ footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}
 @media (max-width:960px){.looks{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
 .phones{gap:10px;margin-top:48px}
-.phone{width:38%;max-width:200px;border-radius:24px;padding:4px}.phone img{border-radius:20px}
+.phone{width:38%;max-width:200px;border-radius:24px;padding:4px}.phone img,.phone video{border-radius:20px}
 .phone:nth-child(1),.phone:nth-child(3){width:28%;margin-top:30px}.phone:nth-child(2){margin-top:0}
 
 .hero{margin-top:40px}.hero h1{font-size:29px}.hero .word{font-size:38px}
@@ -128,7 +128,7 @@ section{margin-top:72px}
 
   <div class="phones">
     <figure class="phone"><img src="img/looks.webp" width="560" height="1213" alt="The Looks sheet over the camera, showing all ten looks with Verano selected"></figure>
-    <figure class="phone"><img src="img/camera.webp" width="560" height="1213" alt="The Calida camera with a bridge at sunset in the viewfinder and the Siesta look picked"></figure>
+    <figure class="phone"><video src="img/looks-video.mp4" poster="img/looks-video.webp" width="560" height="1214" muted loop playsinline autoplay preload="auto" aria-label="The Calida camera recording a video in a meadow while the look changes through all ten: Siesta, Mercado, Bruma, Verano, Noche, Plata, Carbón, Digi 05, Polvo and Miel"></video></figure>
     <figure class="phone"><img src="img/edit.webp" width="560" height="1213" alt="Editing a portrait with the Plata look at strength 80, split with the original"></figure>
     <figcaption class="note1">all ten looks, all free</figcaption>
     <svg class="arrow a1" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 4c14 2 26 12 28 34M32 38l5-9M32 38l-8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -151,7 +151,7 @@ section{margin-top:72px}
       <li><img src="looks/polvo.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Polvo look"><b>Polvo</b><span class="k">Expired film</span><p>Faded, warm cast, green shadows, a little unpredictable.</p></li>
       <li><img src="looks/miel.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Miel look"><b>Miel</b><span class="k">Portrait negative</span><p>Honey skin, muted greens, creamy and forgiving.</p></li>
     </ul>
-    <p class="after">Each look has its own curve, grain and glow. Turn its strength up or down to taste.<br>Sample photos from Unsplash by Sid Saxena, Ben O’Bro, Anneliese Phillips, Massimiliano Morosinotto, Good Faces, Silas Baisch, Derek Thomson, Huzaifa Tariq and Johannes Andersson, shown here in Calida’s looks.</p>
+    <p class="after">Each look has its own curve, grain and glow. Turn its strength up or down to taste.<br>Sample photos from Unsplash by Sid Saxena, Ben O’Bro, Anneliese Phillips, Massimiliano Morosinotto, Good Faces, Silas Baisch, Derek Thomson, Huzaifa Tariq and Johannes Andersson, plus a sample video, shown here in Calida’s looks.</p>
   </section>
 
   <section id="how">
@@ -206,6 +206,7 @@ section{margin-top:72px}
   <footer><a href="support/">Support</a><span>/</span><a href="privacy/">Privacy</a><span>/</span><a href="terms/">Terms</a><span>/</span><a href="/">Walk off the planet</a></footer>
 </div>
 <script>
+(function(){var v=document.querySelector('.phones video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();
 (function(){var b=document.querySelector('.theme'),h=document.documentElement;function lab(){b.setAttribute('aria-label',h.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}lab();
 b.addEventListener('click',function(){h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}lab()})})();
 </script>
