@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calida · Free film camera for iPhone</title>
+<meta name="description" content="Calida is a free film camera for iPhone. Ten original looks, developed on your iPhone and saved straight to Photos. Every feature free, forever. No ads, no limits, no account.">
+<meta name="theme-color" content="#fdfdfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c18" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="icon-64.png" type="image/png">
+<meta property="og:title" content="Calida · Free film camera for iPhone">
+<meta property="og:description" content="Warm, honest film photos. Free, forever.">
+<link rel="preload" href="/fonts/schibstedgrotesk-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ebgaramond-medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/schibstedgrotesk-normal-600.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ebgaramond-regular.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ebgaramond-medium.woff2) format('woff2')}
+:root{--ink:#1d1d1b;--body:#3a3a36;--muted:#77776f;--grey:#8a8a85;--paper:#fdfdfb;--line:#e6e4dc;--accent:#a85a0c;--sun:#f7a548;--specks:url(/hello/specks.svg);color-scheme:light;--sans:'Schibsted Grotesk',system-ui,Arial,sans-serif;--serif:'EB Garamond',Garamond,Georgia,serif}
+html[data-theme=dark]{--ink:#e9e7df;--body:#c9c7bf;--muted:#97968d;--grey:#8a8a80;--paper:#1c1c18;--line:#34342e;--accent:#f7a548;--specks:url(/hello/specks-dark.svg);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper) var(--specks) repeat;font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:22px 24px 48px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top a{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--grey)}
+.top a:hover{color:var(--ink)}
+.theme{width:20px;height:20px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--grey);cursor:pointer}
+.theme:hover{color:var(--ink)}.theme svg{width:15px;height:15px}
+.theme .sun,html[data-theme=dark] .theme .moon{display:none}html[data-theme=dark] .theme .sun{display:block}
+
+.hero{text-align:center;margin:56px auto 0;max-width:620px}
+.hero .icon{width:80px;height:80px;display:block;margin:0 auto 12px;border-radius:19px;box-shadow:0 12px 32px -12px rgba(168,90,12,.6)}
+.hero .word{font:500 42px/1 var(--serif);letter-spacing:-.005em;margin:0;color:var(--ink)}
+.hero h1{font:400 34px/1.2 var(--serif);letter-spacing:-.005em;margin:22px 0 14px;text-wrap:balance}
+.hero p:not(.word){margin:0 auto;max-width:520px;color:var(--body);font-size:16px;text-wrap:pretty}
+.soon{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:9px 16px 9px 13px;border:1px solid var(--line);border-radius:999px;font:600 13px/1 var(--sans);color:var(--ink);background:var(--paper)}
+.soon .dot{width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.req{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
+
+section{max-width:720px;margin:96px auto 0}
+.rule{display:block;margin:0 auto 22px;color:var(--ink)}
+h2{margin:0 0 30px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+
+.looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
+.looks li{display:grid;grid-template-columns:14px 1fr;gap:0 14px;align-items:baseline}
+.looks i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.08);transform:translateY(1px)}
+html[data-theme=dark] .looks i{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.looks b{font:500 23px/1.1 var(--serif);color:var(--ink)}
+.looks .k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.looks p{grid-column:2;margin:4px 0 0;color:var(--body);font-size:14px;line-height:1.55}
+.after{margin:30px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;list-style:none;margin:0;padding:0}
+.steps li{text-align:center}
+.steps svg{width:34px;height:34px;color:var(--accent);display:block;margin:0 auto 14px}
+.steps h3{margin:0 0 6px;font:500 21px/1.2 var(--serif)}
+.steps p{margin:0;color:var(--body);font-size:14px;line-height:1.6}
+
+.promise{text-align:center}
+.big{font:400 32px/1.2 var(--serif);margin:0 0 6px}
+.big span{color:var(--accent)}
+.promise .sub{margin:0 auto 34px;color:var(--muted);font-size:14px}
+.list{list-style:none;margin:0 auto;padding:0;max-width:600px;display:grid;gap:14px;text-align:left}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--body);font-size:14px;line-height:1.6}
+.list b{color:var(--ink);font-weight:600}
+.list svg{width:18px;height:18px;margin-top:3px;color:var(--accent)}
+
+.kit{list-style:none;margin:0 auto;padding:0;max-width:640px;columns:2;column-gap:48px}
+.kit li{break-inside:avoid;padding:0 0 16px}
+.kit b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+.kit span{font-size:14px;color:var(--body)}
+
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;position:relative;font:600 15px/1.4 var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:1.6px solid var(--grey);border-bottom:1.6px solid var(--grey);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{margin:0 0 18px;color:var(--body);font-size:14px;max-width:620px}
+
+footer{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:80px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}
+
+@media (max-width:760px){
+.hero{margin-top:40px}.hero h1{font-size:29px}.hero .word{font-size:38px}
+section{margin-top:72px}
+.looks{grid-template-columns:1fr;gap:22px}
+.steps{grid-template-columns:1fr;gap:28px}
+.kit{columns:1}
+.big{font-size:27px}}
+@media (prefers-reduced-motion:no-preference){.hero{animation:land .9s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes land{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style><style>@view-transition{navigation:auto}</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/#labs">← Walk off the planet</a>
+    <button class="theme" type="button" aria-label="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg></button>
+  </div>
+
+  <header class="hero">
+    <img class="icon" src="icon.webp" width="80" height="80" alt="">
+    <p class="word">calida</p>
+    <h1>Warm, honest film photos. Free, forever.</h1>
+    <p>Calida is a film camera for iPhone. Pick one of ten looks made from scratch, take the shot, and it develops on your iPhone and lands straight in Photos. Every feature is free, with no ads, no limits and no account.</p>
+    <span class="soon"><i class="dot"></i>Coming soon to the App Store</span>
+    <span class="req">For iPhone, iOS 18 or later</span>
+  </header>
+
+  <section id="looks">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>Ten looks</h2>
+    <ul class="looks">
+      <li style="--c:#f2b36b"><i></i><span><b>Siesta</b><span class="k">Color negative</span></span><p>Soft afternoon light, golden mids, highlights that never clip.</p></li>
+      <li style="--c:#d8342a"><i></i><span><b>Mercado</b><span class="k">Slide</span></span><p>Rich reds, deep shadows, colors that pop like a market stall.</p></li>
+      <li style="--c:#9fc9c0"><i></i><span><b>Bruma</b><span class="k">Pastel negative</span></span><p>Misty and airy, lifted blacks, minty greens, gentle skin.</p></li>
+      <li style="--c:#3fb6e0"><i></i><span><b>Verano</b><span class="k">Disposable</span></span><p>Bright, cyan skies, warm skin, that party-camera punch.</p></li>
+      <li style="--c:#2f6f73"><i></i><span><b>Noche</b><span class="k">Tungsten cinema</span></span><p>Teal shadows, warm practicals, a red glow around lights.</p></li>
+      <li style="--c:#b9b4ad"><i></i><span><b>Plata</b><span class="k">Black and white</span></span><p>Silver midtones, open shadows, fine even grain.</p></li>
+      <li style="--c:#2b2b2b"><i></i><span><b>Carbón</b><span class="k">Pushed black and white</span></span><p>Hard contrast, inky blacks, heavy grain, pure drama.</p></li>
+      <li style="--c:#b4a6e6"><i></i><span><b>Digi 05</b><span class="k">2000s digicam</span></span><p>Cool crisp whites, glowing highlights and a date stamp.</p></li>
+      <li style="--c:#c9a26a"><i></i><span><b>Polvo</b><span class="k">Expired film</span></span><p>Faded, warm cast, green shadows, a little unpredictable.</p></li>
+      <li style="--c:#e9a04a"><i></i><span><b>Miel</b><span class="k">Portrait negative</span></span><p>Honey skin, muted greens, creamy and forgiving.</p></li>
+    </ul>
+    <p class="after">Each look has its own curve, grain and glow. Turn its strength up or down to taste.</p>
+  </section>
+
+  <section id="how">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5l1.5-2h6l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.5"/></g></svg><h3>Shoot</h3><p>Pick a look and press the shutter. The shot is saved the moment you take it, so nothing is ever lost.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></svg><h3>Develops here</h3><p>Color, grain and halation are worked in on your iPhone, from the full-resolution capture.</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="9" r="1.4"/></g></svg><h3>Lands in Photos</h3><p>Finished photos go straight to your library. You can change the look later or go back to the original.</p></li>
+    </ol>
+  </section>
+
+  <section class="promise" id="free">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>The promise</h2>
+    <p class="big">Everything, free. <span>Forever.</span></p>
+    <p class="sub">No trial, no subscription, no locked looks.</p>
+    <ul class="list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>All ten looks and every feature are free.</b> There are no ads and no limits on how much you shoot.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No account.</b> Open the app and start shooting.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Your photos stay on your iPhone.</b> Everything is processed on the phone. We run no servers that receive your pictures, and there are no analytics or tracking SDKs.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>It only asks to add photos.</b> Calida asks to see your library only if you open its gallery to edit older shots.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>An optional tip jar.</b> If you love it, you can leave a tip. It unlocks nothing, because there is nothing to unlock.</span></li>
+    </ul>
+  </section>
+
+  <section id="inside">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>Also inside</h2>
+    <ul class="kit">
+      <li><b>Photo and video</b><span>Every look works on both, and each mode remembers its own settings.</span></li>
+      <li><b>Edit photos you already took</b><span>Give any photo a look, hold to compare, and save it as a copy if you like.</span></li>
+      <li><b>ND filter</b><span>Long-exposure trails, previewed live in the viewfinder.</span></li>
+      <li><b>Front screen flash</b><span>Your screen lights your face for selfies in the dark.</span></li>
+      <li><b>Level and focus lock</b><span>Keep the horizon straight, and lock focus and exposure where you want them.</span></li>
+      <li><b>Control Center</b><span>Open Calida from Control Center without hunting for the app.</span></li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><p>Yes. Every look and every feature is free, with no subscription and no ads. There is an optional tip jar for anyone who wants to support the app, and it unlocks nothing.</p></details>
+      <details><summary>Do my photos leave my iPhone?</summary><p>No. Calida develops every photo on your iPhone and saves it to your Photos library. It does not upload your pictures anywhere.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Shooting, developing and editing all work offline.</p></details>
+      <details><summary>Will editing change my original photos?</summary><p>No. Looks are applied in a way you can undo from Photos at any time, or you can save the edit as a separate copy.</p></details>
+      <details><summary>Which iPhones does it support?</summary><p>Any iPhone that runs iOS 18 or later.</p></details>
+    </div>
+  </section>
+
+  <footer><a href="/">Walk off the planet</a></footer>
+</div>
+<script>
+(function(){var b=document.querySelector('.theme'),h=document.documentElement;function lab(){b.setAttribute('aria-label',h.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme')}lab();
+b.addEventListener('click',function(){h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}lab()})})();
+</script>
+</body></html>
