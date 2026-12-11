@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calida · Free film camera for iPhone</title>
-<meta name="description" content="Calida is a free film camera for iPhone. Ten original looks, developed on your iPhone and saved straight to Photos. Every feature free, forever. No ads, no limits, no account.">
+<meta name="description" content="Calida is a free film camera for iPhone. Thirteen original looks, developed on your iPhone and saved straight to Photos. Every feature free, forever. No ads, no limits, no account.">
 <meta name="apple-itunes-app" content="app-id=6844974696">
 <meta name="theme-color" content="#fdfdfb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c18" media="(prefers-color-scheme: dark)">
@@ -57,7 +57,8 @@ section{max-width:720px;margin:96px auto 0}
 h2{margin:0 0 30px;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 
 #looks{max-width:960px}
-.looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px 16px}
+.looks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px}
+.looks li{flex:0 0 calc((100% - 64px)/5)}
 .looks img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--line)}
 .looks b{display:block;margin-top:10px;font:500 21px/1.1 var(--serif);color:var(--ink)}
 .looks .k{display:block;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -96,7 +97,7 @@ footer{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:80
 footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}footer span{color:var(--grey)}
 
 @media (max-width:1120px){.phones figcaption,.phones svg.arrow{display:none}}
-@media (max-width:960px){.looks{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:960px){.looks li{flex-basis:calc((100% - 32px)/3)}}
 @media (max-width:760px){
 .phones{justify-content:flex-start;gap:16px;margin:40px -24px 0;padding:6px 15% 24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .phones::-webkit-scrollbar{display:none}
@@ -106,7 +107,7 @@ footer a{text-decoration:none;color:var(--grey)}footer a:hover{color:var(--ink)}
 
 .hero{margin-top:40px}.hero h1{font-size:29px}.hero .word{font-size:38px}
 section{margin-top:72px}
-.looks{grid-template-columns:1fr 1fr;gap:24px 14px}
+.looks{gap:24px 14px}.looks li{flex-basis:calc((100% - 14px)/2)}
 .steps{grid-template-columns:1fr;gap:28px}
 .kit{columns:1}
 .big{font-size:27px}}
@@ -125,16 +126,16 @@ section{margin-top:72px}
     <img class="icon" src="icon.webp" width="80" height="80" alt="">
     <p class="word">calida</p>
     <h1>Warm, honest film photos. Free, forever.</h1>
-    <p>Calida is a film camera for iPhone. Pick one of ten looks made from scratch, take the shot, and it develops on your iPhone and lands straight in Photos. Every feature is free, with no ads, no limits and no account.</p>
+    <p>Calida is a film camera for iPhone. Pick one of 13 looks made from scratch, take the shot, and it develops on your iPhone and lands straight in Photos. Every feature is free, with no ads, no limits and no account.</p>
     <a class="store" href="https://apps.apple.com/us/app/calida-film-camera/id6844974696?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6844974696"><img class="b-light" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1796774400" alt="Download on the App Store" width="164" height="55"><img class="b-dark" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1796774400" alt="Download on the App Store" width="164" height="55"></a>
     <span class="req">For iPhone, iOS 18 or later</span>
   </header>
 
   <div class="phones">
-    <figure class="phone"><img src="img/looks.webp" width="560" height="1213" alt="The Looks sheet over the camera, showing all ten looks with Verano selected"></figure>
-    <figure class="phone"><video src="img/looks-video.mp4" poster="img/looks-video.webp" width="560" height="1214" muted loop playsinline autoplay preload="auto" aria-label="The Calida camera recording a video in a meadow while the look changes through all ten: Siesta, Mercado, Bruma, Verano, Noche, Plata, Carbón, Digi 05, Polvo and Miel"></video></figure>
+    <figure class="phone"><img src="img/looks.webp" width="560" height="1213" alt="The Looks sheet over the camera, showing the looks with Egeo selected"></figure>
+    <figure class="phone"><video src="img/looks-video.mp4" poster="img/looks-video.webp" width="560" height="1214" muted loop playsinline autoplay preload="auto" aria-label="The Calida camera recording a video in a meadow while the look changes through all 13: Dorado, Brillo, Habana, Asfalto, Estío, Ámbar, Agosto, Tarde, Egeo, Costa, Noche, Plata and Carbón"></video></figure>
     <figure class="phone"><img src="img/edit.webp" width="560" height="1213" alt="Editing a portrait with the Plata look at strength 80, split with the original"></figure>
-    <figcaption class="note1">all ten looks, all free</figcaption>
+    <figcaption class="note1">all 13 looks, all free</figcaption>
     <svg class="arrow a1" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 4c14 2 26 12 28 34M32 38l5-9M32 38l-8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <figcaption class="note2">revert any time, with full photo access</figcaption>
     <svg class="arrow a2" width="40" height="46" viewBox="0 0 40 46" aria-hidden="true"><path d="M36 4C22 6 10 16 8 38M8 38l-5-9M8 38l8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -143,18 +144,21 @@ section{margin-top:72px}
 
   <section id="looks">
     <svg class="rule" width="120" height="6" viewBox="0 0 120 6" aria-hidden="true"><path d="M2 3.5c20-1.5 40-1.8 58-.8s38 1.4 58-.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <h2>Ten looks</h2>
+    <h2>Thirteen looks</h2>
     <ul class="looks">
-      <li><img src="looks/siesta.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Siesta look"><b>Siesta</b><span class="k">Color negative</span><p>Soft afternoon light, golden mids, highlights that never clip.</p></li>
-      <li><img src="looks/mercado.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Mercado look"><b>Mercado</b><span class="k">Slide</span><p>Rich reds, deep shadows, colors that pop like a market stall.</p></li>
-      <li><img src="looks/bruma.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Bruma look"><b>Bruma</b><span class="k">Pastel negative</span><p>Misty and airy, lifted blacks, minty greens, gentle skin.</p></li>
-      <li><img src="looks/verano.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Verano look"><b>Verano</b><span class="k">Disposable</span><p>Bright, cyan skies, warm skin, that party-camera punch.</p></li>
-      <li><img src="looks/noche.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Noche look"><b>Noche</b><span class="k">Tungsten cinema</span><p>Teal shadows, warm practicals, a red glow around lights.</p></li>
+      <li><img src="looks/dorado.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Dorado look"><b>Dorado</b><span class="k">Golden hour film</span><p>Deep gold light, dark olive greens, a warm haze.</p></li>
+      <li><img src="looks/brillo.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Brillo look"><b>Brillo</b><span class="k">Glow filter</span><p>A dreamy glow around every light, gentle contrast.</p></li>
+      <li><img src="looks/habana.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Habana look"><b>Habana</b><span class="k">Warm street negative</span><p>Amber light, rich color, soft edges, big grain.</p></li>
+      <li><img src="looks/asfalto.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Asfalto look"><b>Asfalto</b><span class="k">Fast city negative</span><p>Cool streets, deep blacks, reds that glow.</p></li>
+      <li><img src="looks/estio.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Estío look"><b>Estío</b><span class="k">Warm chrome</span><p>Cream walls, coral and olive, a long lunch outside.</p></li>
+      <li><img src="looks/ambar.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Ámbar look"><b>Ámbar</b><span class="k">Cinema negative</span><p>Tanned golds, clean whites, like a still from a film.</p></li>
+      <li><img src="looks/agosto.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Agosto look"><b>Agosto</b><span class="k">Summer negative</span><p>Deep oranges and greens, the last roll of the holidays.</p></li>
+      <li><img src="looks/tarde.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Tarde look"><b>Tarde</b><span class="k">Portrait chrome</span><p>Ivory highlights, olive leaves, easy on skin.</p></li>
+      <li><img src="looks/egeo.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Egeo look"><b>Egeo</b><span class="k">Island negative</span><p>Cobalt sea, clean whites, bright umbrellas.</p></li>
+      <li><img src="looks/costa.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Costa look"><b>Costa</b><span class="k">Summer slide</span><p>Golden sand, deep blue water, a long day in the sun.</p></li>
+      <li><img src="looks/noche.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Noche look"><b>Noche</b><span class="k">Tungsten cinema</span><p>Teal shadows, warm practicals, red glow around lights.</p></li>
       <li><img src="looks/plata.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Plata look"><b>Plata</b><span class="k">Black and white</span><p>Silver midtones, open shadows, fine even grain.</p></li>
       <li><img src="looks/carbon.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Carbón look"><b>Carbón</b><span class="k">Pushed black and white</span><p>Hard contrast, inky blacks, heavy grain, pure drama.</p></li>
-      <li><img src="looks/digi.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Digi 05 look"><b>Digi 05</b><span class="k">2000s digicam</span><p>Cool crisp whites, glowing highlights and a date stamp.</p></li>
-      <li><img src="looks/polvo.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Polvo look"><b>Polvo</b><span class="k">Expired film</span><p>Faded, warm cast, green shadows, a little unpredictable.</p></li>
-      <li><img src="looks/miel.webp" width="480" height="600" loading="lazy" alt="Sample photo in the Miel look"><b>Miel</b><span class="k">Portrait negative</span><p>Honey skin, muted greens, creamy and forgiving.</p></li>
     </ul>
     <p class="after">Each look has its own curve, grain and glow. Turn its strength up or down to taste.<br>Sample photos from Unsplash by Sid Saxena, Ben O’Bro, Anneliese Phillips, Massimiliano Morosinotto, Good Faces, Silas Baisch, Derek Thomson, Huzaifa Tariq and Johannes Andersson, plus a sample video, shown here in Calida’s looks.</p>
   </section>
@@ -175,7 +179,7 @@ section{margin-top:72px}
     <p class="big">Everything, free. <span>Forever.</span></p>
     <p class="sub">No trial, no subscription, no locked looks.</p>
     <ul class="list">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>All ten looks and every feature are free.</b> There are no ads and no limits on how much you shoot.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>All 13 looks and every feature are free.</b> There are no ads and no limits on how much you shoot.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>No account.</b> Open the app and start shooting.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Your photos stay on your iPhone.</b> Everything is processed on the phone. We run no servers, and there are no analytics or tracking SDKs. Tips go through Apple; nothing else leaves the device.</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>It only asks to add photos.</b> Calida asks to see your library only if you open its gallery to edit older shots.</span></li>
@@ -189,6 +193,8 @@ section{margin-top:72px}
     <ul class="kit">
       <li><b>Photo and video</b><span>Every look works on both, and each mode remembers its own settings.</span></li>
       <li><b>Edit photos you already took</b><span>Give any photo a look, hold to compare, and save it as a copy if you like.</span></li>
+      <li><b>Lens filters</b><span>Sparkle, Mist and Prism sit on the lens and work with any look.</span></li>
+      <li><b>Motion</b><span>A short, blurry shutter of about ⅕ s. Follow someone as they move and the background streaks.</span></li>
       <li><b>ND filter</b><span>Long-exposure trails, previewed live in the viewfinder.</span></li>
       <li><b>Front screen flash</b><span>Your screen lights your face for selfies in the dark.</span></li>
       <li><b>Level and focus lock</b><span>Keep the horizon straight, and lock focus and exposure where you want them.</span></li>
